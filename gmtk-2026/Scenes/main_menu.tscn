@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://c7omfug6o77vj"]
+
+[ext_resource type="Script" uid="uid://b31asjngj2r7q" path="res://Scripts/main_menu.gd" id="1_06t4h"]
+
+[node name="MainMenu" type="Node2D" unique_id=1816019636 node_paths=PackedStringArray("play_button")]
+script = ExtResource("1_06t4h")
+initial_scene = &"uid://bs8s04pdoy5r0"
+play_button = NodePath("CanvasLayer/Button")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1287918604]
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=1062266380]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -15.5
+offset_right = 48.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Start Game"

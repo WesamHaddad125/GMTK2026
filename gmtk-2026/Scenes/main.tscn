@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bs8s04pdoy5r0"]
+
+[ext_resource type="Texture2D" uid="uid://btafk57nd2kmx" path="res://Assets/wooden-clock-with-pendulum-free-png.png" id="1_8gbba"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://cr3l7x8g53tq4" path="res://Scenes/player.tscn" id="3_8gbba"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
+sky_top_color = Color(0.740039, 0.00027087986, 0.69964755, 1)
+sky_horizon_color = Color(0.5030775, 0.36424765, 0.5137917, 1)
+ground_bottom_color = Color(0.027499925, 0.21194851, 0.110748075, 1)
+ground_horizon_color = Color(0.5030775, 0.36424765, 0.5137917, 1)
+
+[sub_resource type="Sky" id="Sky_0xm2m"]
+sky_material = SubResource("ProceduralSkyMaterial_ig7tw")
+
+[sub_resource type="Environment" id="Environment_h2yge"]
+background_mode = 2
+sky = SubResource("Sky_0xm2m")
+glow_enabled = true
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_w8t8w"]
+
+[node name="Main" type="Node3D" unique_id=816862343]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=472265719]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1739700840]
+environment = SubResource("Environment_h2yge")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=845300975]
+
+[node name="ClockFace" type="Sprite3D" parent="StaticBody3D" unique_id=1933901861]
+pixel_size = 0.05
+axis = 1
+texture_filter = 0
+texture = ExtResource("1_8gbba")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1586073401]
+shape = SubResource("WorldBoundaryShape3D_w8t8w")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1453958079]
+physics_interpolation_mode = 1
+transform = Transform3D(1, 0, 0, 0, 0.96592593, 0.2588191, 0, -0.2588191, 0.96592593, 0, 27.3732, 6)
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1689757176]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("2_jjvhh")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="Player" parent="." unique_id=1236591823 instance=ExtResource("3_8gbba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.3732, 0)
