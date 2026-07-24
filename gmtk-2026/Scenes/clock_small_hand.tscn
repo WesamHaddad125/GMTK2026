@@ -1,18 +1,23 @@
 [gd_scene format=3 uid="uid://bk8le483fvm1b"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4btld"]
+albedo_color = Color(0.62352943, 0.39607844, 0.11764706, 1)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_w8t8w"]
-size = Vector2(0.7, 8)
+material = SubResource("StandardMaterial3D_4btld")
+size = Vector2(8, 90)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_04or0"]
-points = PackedVector3Array(-0.37259886, 0.02259887, -4.0225987, 0.350565, 0.02259887, 4.0225987, 0.350565, 0.02259887, -4.0225987, -0.37259886, 0.02259887, 4.0225987)
+points = PackedVector3Array(-4.254237, 0.2542373, -45.25424, 4.3898306, 0.2542373, 45.25424, 4.3898306, 0.2542373, -45.25424, -4.254237, 0.2542373, 45.25424)
 
 [node name="ClockSmallHand" type="Node3D" unique_id=1723509325]
 
 [node name="AnimatableBody3D" type="AnimatableBody3D" parent="." unique_id=1686383224]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+sync_to_physics = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="AnimatableBody3D" unique_id=2023333773]
 mesh = SubResource("PlaneMesh_w8t8w")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D" unique_id=610289924]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D" unique_id=1628677819]
 shape = SubResource("ConvexPolygonShape3D_04or0")

@@ -3,6 +3,15 @@
 [ext_resource type="Script" uid="uid://cerjgdtircncl" path="res://Scenes/clock_face.gd" id="1_4btld"]
 [ext_resource type="PackedScene" uid="uid://bqopupym3q2ya" path="res://Scenes/clock_big_hand.tscn" id="1_yd1m4"]
 [ext_resource type="PackedScene" uid="uid://bk8le483fvm1b" path="res://Scenes/clock_small_hand.tscn" id="2_4btld"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_iqdku"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_mst0f"]
+
+[sub_resource type="Resource" id="Resource_cqtfa"]
+script = ExtResource("5_mst0f")
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_w8t8w"]
+height = 10.0
+radius = 146.225
 
 [node name="ClockFace" type="Node3D" unique_id=1032388102]
 script = ExtResource("1_4btld")
@@ -11,3 +20,17 @@ script = ExtResource("1_4btld")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4700992, 0)
 
 [node name="ClockSmallHand" parent="." unique_id=1723509325 instance=ExtResource("2_4btld")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.149992, 0)
+
+[node name="Camera" type="Node3D" parent="." unique_id=1867771994]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 175.7673, 148)
+script = ExtResource("4_iqdku")
+tween_resource = SubResource("Resource_cqtfa")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="Dropoff Area" type="Area3D" parent="." unique_id=1150717697]
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Dropoff Area" unique_id=1983638413]
+shape = SubResource("CylinderShape3D_w8t8w")

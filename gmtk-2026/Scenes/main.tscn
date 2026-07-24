@@ -84,7 +84,7 @@ shape = SubResource("WorldBoundaryShape3D_w8t8w")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1453958079]
 physics_interpolation_mode = 1
-transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881907, 0, -0.25881907, 0.9659258, 0, 34.32397, 27.994946)
+transform = Transform3D(1, 0, 0, 0, 0.86602545, 0.5000001, 0, -0.5000001, 0.86602545, 0, 38.32397, 27.994946)
 top_level = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1689757176]
@@ -98,7 +98,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.3732, 0)
 clock = NodePath("../ClockFace")
 
 [node name="ClockFace" parent="." unique_id=1032388102 instance=ExtResource("5_kry3j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5778923, -33.93341)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5778923, -164.62578)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=644848901]
 stream = ExtResource("6_21xkr")
