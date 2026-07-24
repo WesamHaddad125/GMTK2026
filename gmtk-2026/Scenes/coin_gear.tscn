@@ -1,14 +1,19 @@
 [gd_scene format=3 uid="uid://b28edvjij50ik"]
 
+[ext_resource type="Script" uid="uid://xpg3xd2ndb66" path="res://Scenes/coin_gear.gd" id="1_i07a6"]
 [ext_resource type="Texture2D" uid="uid://22cllqk6jmoi" path="res://Assets/Final Art/Gear.PNG" id="3_vybhd"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qytfc"]
 radius = 0.6426663
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_w8t8w"]
+radius = 10.874651
+
 [node name="CoinGear" type="RigidBody3D" unique_id=432511278]
 collision_layer = 4
 collision_mask = 3
 mass = 10.0
+script = ExtResource("1_i07a6")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=484227019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05458951, 0.24621928, 0)
@@ -29,3 +34,12 @@ modulate = Color(1, 1, 0, 1)
 alpha_cut = 1
 texture_filter = 2
 texture = ExtResource("3_vybhd")
+
+[node name="PlayerDetector" type="Area3D" parent="." unique_id=1100689016]
+collision_layer = 4
+collision_mask = 2
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetector" unique_id=1990451506]
+top_level = true
+shape = SubResource("SphereShape3D_w8t8w")

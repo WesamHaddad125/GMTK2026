@@ -6,6 +6,7 @@ signal pickup(item: Item)
 @onready var body: AnimatedSprite3D = $Body
 @onready var gear_collect_position: Marker3D = $GearCollectPosition
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var pickup_area: Area3D = $PickupArea
 
 @export var gravity: float = 20.0
 @export var fall_gravity: float = 40.0
@@ -24,9 +25,11 @@ var tween: Tween
 var double_jumped: bool = false
 var gears_collected: int = 0
 var can_move: bool = true
+var coins_collected: int = 0
 
 func _ready() -> void:
 	pickup.connect(_on_pickup)
+	pickup_area.body_entered.connect(_on_coin_pickup)
 
 func reset_tween() -> void:
 	if tween:
@@ -59,3 +62,8 @@ func _on_pickup(item: Item) -> void:
 	match (item.type):
 		Global.ItemType.ClockGear:
 			gears_collected += 1
+			
+func _on_coin_pickup(body: Node3D) -> void:
+	if body is CoinGear:
+		coins_collected += 1
+		body.queue_free()

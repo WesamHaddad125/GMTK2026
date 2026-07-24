@@ -1,10 +1,18 @@
 [gd_scene format=3 uid="uid://bqopupym3q2ya"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_w8t8w"]
-size = Vector2(8, 160)
+[ext_resource type="Texture2D" uid="uid://bheo3j4thm7rt" path="res://Assets/Final Art/Clockhand.PNG" id="1_6yrx1"]
 
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_aag6s"]
-points = PackedVector3Array(-4.3738317, 0.37383178, -80.37383, 4.59813, 0.37383178, 80.37383, 4.59813, 0.37383178, -80.37383, -4.3738317, 0.37383178, 80.37383)
+[sub_resource type="PlaneMesh" id="PlaneMesh_w8t8w"]
+size = Vector2(656, 944)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aag6s"]
+render_priority = 2
+transparency = 4
+albedo_texture = ExtResource("1_6yrx1")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ig3x"]
+size = Vector3(7.505, 0.505, 78.45707)
 
 [node name="ClockBigHand" type="Node3D" unique_id=1385909766]
 
@@ -13,7 +21,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
 sync_to_physics = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="AnimatableBody3D" unique_id=2023333773]
+transform = Transform3D(0.71604544, 0, 0.6980537, 0, 1, 0, -0.6980537, 0, 0.71604544, 4.537552, 0, 9.3946495)
 mesh = SubResource("PlaneMesh_w8t8w")
+surface_material_override/0 = SubResource("StandardMaterial3D_aag6s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D" unique_id=49528583]
-shape = SubResource("ConvexPolygonShape3D_aag6s")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 22.544415)
+shape = SubResource("BoxShape3D_5ig3x")

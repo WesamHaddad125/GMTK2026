@@ -7,7 +7,7 @@ func physics_update(_delta: float) -> void:
 	if not player.can_move:
 		return
 		
-	var move_speed = player.get_move_dir().normalized() * player.current_speed 
+	var move_speed = player.get_move_dir().normalized() * (player.current_speed / 2)
 
 	player.velocity.y -= player.gravity * _delta
 	var y_velocity := player.velocity.y

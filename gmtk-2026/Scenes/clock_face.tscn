@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bk8le483fvm1b" path="res://Scenes/clock_small_hand.tscn" id="2_4btld"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_iqdku"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_mst0f"]
+[ext_resource type="Texture2D" uid="uid://cctg7iqysc0fv" path="res://Assets/Final Art/ClockUpdated.PNG" id="6_mst0f"]
 
 [sub_resource type="Resource" id="Resource_cqtfa"]
 script = ExtResource("5_mst0f")
@@ -13,14 +14,23 @@ script = ExtResource("5_mst0f")
 height = 10.0
 radius = 146.225
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_w8t8w"]
+size = Vector2(656, 944)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_em0sx"]
+render_priority = 1
+transparency = 4
+diffuse_mode = 3
+albedo_texture = ExtResource("6_mst0f")
+
 [node name="ClockFace" type="Node3D" unique_id=1032388102]
 script = ExtResource("1_4btld")
 
 [node name="ClockBigHand" parent="." unique_id=1385909766 instance=ExtResource("1_yd1m4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4700992, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.470099, 0)
 
 [node name="ClockSmallHand" parent="." unique_id=1723509325 instance=ExtResource("2_4btld")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.149992, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.149992, 0)
 
 [node name="Camera" type="Node3D" parent="." unique_id=1867771994]
 transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 175.7673, 148)
@@ -34,3 +44,8 @@ monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Dropoff Area" unique_id=1983638413]
 shape = SubResource("CylinderShape3D_w8t8w")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=737837700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -22)
+mesh = SubResource("PlaneMesh_w8t8w")
+surface_material_override/0 = SubResource("StandardMaterial3D_em0sx")
