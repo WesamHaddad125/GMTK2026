@@ -3,6 +3,7 @@ extends PlayerState
 func enter(previous_state_path: String, data := {}) -> void:
 	player.current_speed = player.run_speed
 	player.double_jumped = false
+	player.body.play("run")
 	
 func physics_update(_delta: float) -> void:
 	var move_speed: Vector2 = player.get_move_dir().normalized() * player.current_speed 

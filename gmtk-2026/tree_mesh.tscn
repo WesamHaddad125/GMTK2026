@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c2lulu1sn2qo0"]
+
+[ext_resource type="Texture2D" uid="uid://bt7q8ogpraum8" path="res://Assets/Final Art/Tree.PNG" id="1_m6jxq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nyuui"]
+transparency = 4
+diffuse_mode = 3
+albedo_texture = ExtResource("1_m6jxq")
+texture_filter = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_m6jxq"]
+material = SubResource("StandardMaterial3D_nyuui")
+size = Vector2(82, 118)
+center_offset = Vector3(25.615, 0, 0)
+orientation = 2
+
+[node name="TreeMesh" type="MeshInstance3D" unique_id=1696992335]
+mesh = SubResource("PlaneMesh_m6jxq")

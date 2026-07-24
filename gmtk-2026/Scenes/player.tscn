@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cr3l7x8g53tq4"]
 
-[ext_resource type="Texture2D" uid="uid://n0w4mti1g8fu" path="res://Assets/fisher.png" id="1_6t5aa"]
 [ext_resource type="Script" uid="uid://dr1f88qcumht1" path="res://Scenes/player.gd" id="1_fkybt"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_vgqql"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_fkybt"]
@@ -10,32 +9,59 @@
 [ext_resource type="Script" uid="uid://b41qr3u8e86ht" path="res://Scripts/PlayerState/running.gd" id="8_8erm5"]
 [ext_resource type="Script" uid="uid://dfr36fc4pbhdm" path="res://Scenes/jumping.gd" id="9_f1ek2"]
 [ext_resource type="Script" uid="uid://dnhlyeukcxrbt" path="res://Scenes/double_jumping.gd" id="10_tx1dd"]
+[ext_resource type="Texture2D" uid="uid://hq16bcb64uav" path="res://Assets/Final Art/Idle1.PNG" id="11_pu2lt"]
+[ext_resource type="Texture2D" uid="uid://wl46jfoiboxx" path="res://Assets/Final Art/Run1.PNG" id="12_7dp3o"]
+[ext_resource type="Texture2D" uid="uid://bhvasbg8qudhw" path="res://Assets/Final Art/Idle2.PNG" id="12_ukyrk"]
+[ext_resource type="Texture2D" uid="uid://b3my272iflqqj" path="res://Assets/Final Art/Run2.PNG" id="13_h4iuc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w8t8w"]
+radius = 2.243164
+height = 16.358887
 
 [sub_resource type="Resource" id="Resource_sweqy"]
 script = ExtResource("3_fkybt")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qytfc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_pu2lt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ukyrk")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_7dp3o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_h4iuc")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 8.0
+}]
 
 [node name="Player" type="CharacterBody3D" unique_id=1236591823]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_fkybt")
-run_speed = 10.0
-jump_force = 10.0
-dash_force = 20.0
-
-[node name="Body" type="Sprite3D" parent="." unique_id=1628901157]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
-alpha_cut = 2
-texture_filter = 0
-render_priority = 3
-texture = ExtResource("1_6t5aa")
+gravity = 100.0
+fall_gravity = 200.0
+run_speed = 80.0
+jump_force = 40.0
+dash_force = 70.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=989338745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74948657, -0.08911133, 0)
 shape = SubResource("CapsuleShape3D_w8t8w")
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=641211523]
-transform = Transform3D(1, 0, 0, 0, 0.96592593, 0.2588191, 0, -0.2588191, 0.96592593, 0, 3, 7)
+transform = Transform3D(1, 0, 0, 0, 0.96592593, 0.2588191, 0, -0.2588191, 0.96592593, 0, 8.950771, 27.994946)
 script = ExtResource("2_vgqql")
 tween_resource = SubResource("Resource_sweqy")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
@@ -56,3 +82,11 @@ script = ExtResource("9_f1ek2")
 
 [node name="DoubleJumping" type="Node" parent="StateMachine" unique_id=417897179]
 script = ExtResource("10_tx1dd")
+
+[node name="Body" type="AnimatedSprite3D" parent="." unique_id=1172350812]
+alpha_cut = 1
+texture_filter = 2
+render_priority = 3
+sprite_frames = SubResource("SpriteFrames_qytfc")
+animation = &"run"
+frame_progress = 0.32061455

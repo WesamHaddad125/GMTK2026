@@ -4,7 +4,7 @@ func enter(previous_state_path: String, data := {}) -> void:
 	player.double_jumped = true
 	
 	var move_dir: Vector2 = player.get_move_dir()
-	var move_vel: Vector3 = Vector3(move_dir.x * player.dash_force, player.jump_force * 0.8, move_dir.y * player.dash_force)
+	var move_vel: Vector3 = Vector3(move_dir.x * player.dash_force, player.jump_force * 1.5, move_dir.y * player.dash_force)
 	player.velocity = move_vel
 	
 func physics_update(_delta: float) -> void:

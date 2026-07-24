@@ -1,11 +1,11 @@
 extends CharacterBody3D
 class_name Player
 
-@onready var body: Sprite3D = $Body
+@onready var body: AnimatedSprite3D = $Body
 
 @export var gravity: float = 20.0
 @export var fall_gravity: float = 40.0
-@export var run_speed: float = 200.0
+@export var run_speed: float = 100.0
 @export var acceleration: float = 20.0
 @export var jump_force: float = 5.0
 @export var rotation_speed: float = 0.3
@@ -17,6 +17,7 @@ var last_move_dir: Vector2 = Vector2.ZERO
 var current_speed: float = 0.0
 var tween: Tween
 var double_jumped: bool = false
+var gears_collected
 
 func reset_tween() -> void:
 	if tween:
@@ -34,7 +35,6 @@ func _physics_process(delta: float) -> void:
 	if move_dir != Vector2.ZERO:
 		last_move_dir = move_dir
 	
-	print(last_move_dir)
 	if move_dir.x < 0 && current_dir == 1:
 		current_dir = -1
 		reset_tween()
@@ -45,4 +45,3 @@ func _physics_process(delta: float) -> void:
 		reset_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BOUNCE)
 		tween.tween_property(body, "rotation:y", deg_to_rad(0), rotation_speed)
-		print("turned right")

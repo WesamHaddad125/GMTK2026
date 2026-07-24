@@ -3,7 +3,7 @@ extends PlayerState
 func enter(previous_state_path: String, data := {}) -> void:
 	player.velocity = Vector3.ZERO
 	player.double_jumped = false
-	# play idle
+	player.body.play("idle")
 	
 func physics_update(_delta: float) -> void:
 	player.velocity.y -= player.gravity * _delta
