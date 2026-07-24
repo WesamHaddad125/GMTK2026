@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bqopupym3q2ya"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w8t8w"]
+size = Vector2(0.7, 30)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_aag6s"]
+points = PackedVector3Array(-0.40576205, 0.055762082, -15.055762, 0.37490705, 0.055762082, 15.055762, 0.37490705, 0.055762082, -15.055762, -0.40576205, 0.055762082, 15.055762)
+
+[node name="ClockBigHand" type="Node3D" unique_id=1385909766]
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="." unique_id=225262483]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -15)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AnimatableBody3D" unique_id=2023333773]
+mesh = SubResource("PlaneMesh_w8t8w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D" unique_id=2103909966]
+shape = SubResource("ConvexPolygonShape3D_aag6s")

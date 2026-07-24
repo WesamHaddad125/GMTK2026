@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://7ijeuhmq02r"]
+
+[ext_resource type="Script" uid="uid://cerjgdtircncl" path="res://Scenes/clock_face.gd" id="1_4btld"]
+[ext_resource type="PackedScene" uid="uid://bqopupym3q2ya" path="res://Scenes/clock_big_hand.tscn" id="1_yd1m4"]
+[ext_resource type="PackedScene" uid="uid://bk8le483fvm1b" path="res://Scenes/clock_small_hand.tscn" id="2_4btld"]
+
+[node name="ClockFace" type="Node3D" unique_id=1032388102]
+script = ExtResource("1_4btld")
+
+[node name="ClockBigHand" parent="." unique_id=1385909766 instance=ExtResource("1_yd1m4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4700992, 0)
+
+[node name="ClockSmallHand" parent="." unique_id=1723509325 instance=ExtResource("2_4btld")]

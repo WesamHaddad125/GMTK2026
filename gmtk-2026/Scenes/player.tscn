@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://wqeb62oj5uki" path="res://Scripts/PlayerState/falling.gd" id="7_3smsa"]
 [ext_resource type="Script" uid="uid://b41qr3u8e86ht" path="res://Scripts/PlayerState/running.gd" id="8_8erm5"]
 [ext_resource type="Script" uid="uid://dfr36fc4pbhdm" path="res://Scenes/jumping.gd" id="9_f1ek2"]
+[ext_resource type="Script" uid="uid://dnhlyeukcxrbt" path="res://Scenes/double_jumping.gd" id="10_tx1dd"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w8t8w"]
 
@@ -19,9 +20,13 @@ script = ExtResource("3_fkybt")
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_fkybt")
+run_speed = 10.0
+jump_force = 10.0
+dash_force = 20.0
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1628901157]
+[node name="Body" type="Sprite3D" parent="." unique_id=1628901157]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+alpha_cut = 2
 texture_filter = 0
 render_priority = 3
 texture = ExtResource("1_6t5aa")
@@ -30,7 +35,7 @@ texture = ExtResource("1_6t5aa")
 shape = SubResource("CapsuleShape3D_w8t8w")
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=641211523]
-transform = Transform3D(1, 0, 0, 0, 0.96592593, 0.2588191, 0, -0.2588191, 0.96592593, 0, 2, 6)
+transform = Transform3D(1, 0, 0, 0, 0.96592593, 0.2588191, 0, -0.2588191, 0.96592593, 0, 3, 7)
 script = ExtResource("2_vgqql")
 tween_resource = SubResource("Resource_sweqy")
 metadata/_custom_type_script = "uid://csjccrhj5wnx7"
@@ -48,3 +53,6 @@ script = ExtResource("8_8erm5")
 
 [node name="Jumping" type="Node" parent="StateMachine" unique_id=414309559]
 script = ExtResource("9_f1ek2")
+
+[node name="DoubleJumping" type="Node" parent="StateMachine" unique_id=417897179]
+script = ExtResource("10_tx1dd")

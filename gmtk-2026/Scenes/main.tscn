@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://btafk57nd2kmx" path="res://Assets/wooden-clock-with-pendulum-free-png.png" id="1_8gbba"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://cr3l7x8g53tq4" path="res://Scenes/player.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://b0vxtp7htroqt" path="res://Scenes/bush.tscn" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://7ijeuhmq02r" path="res://Scenes/clock_face.tscn" id="5_kry3j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_top_color = Color(0.740039, 0.00027087986, 0.69964755, 1)
@@ -18,12 +20,21 @@ background_mode = 2
 sky = SubResource("Sky_0xm2m")
 glow_enabled = true
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_w8t8w"]
+size = Vector2(112.75, 245)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gp712"]
+transparency = 4
+diffuse_mode = 3
+albedo_texture = ExtResource("1_8gbba")
+texture_filter = 0
+
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_w8t8w"]
 
 [node name="Main" type="Node3D" unique_id=816862343]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=472265719]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+transform = Transform3D(-0.86602515, -0.4330128, 0.24999999, 0.49954122, -0.7278949, 0.4697099, -0.021416638, 0.531666, 0.8466832, -0.26339698, 16.075329, 6.538615)
 shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1739700840]
@@ -31,9 +42,15 @@ environment = SubResource("Environment_h2yge")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=845300975]
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1977360096]
+mesh = SubResource("PlaneMesh_w8t8w")
+surface_material_override/0 = SubResource("StandardMaterial3D_gp712")
+
 [node name="ClockFace" type="Sprite3D" parent="StaticBody3D" unique_id=1933901861]
+visible = false
 pixel_size = 0.05
 axis = 1
+alpha_cut = 2
 texture_filter = 0
 texture = ExtResource("1_8gbba")
 
@@ -51,5 +68,12 @@ process_physics_priority = 300
 script = ExtResource("2_jjvhh")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
-[node name="Player" parent="." unique_id=1236591823 instance=ExtResource("3_8gbba")]
+[node name="Player" parent="." unique_id=1236591823 node_paths=PackedStringArray("clock") instance=ExtResource("3_8gbba")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.3732, 0)
+clock = NodePath("../ClockFace")
+
+[node name="Bush" parent="." unique_id=1017882163 instance=ExtResource("4_jjvhh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6861048, 0.8120792, -14.757172)
+
+[node name="ClockFace" parent="." unique_id=1032388102 instance=ExtResource("5_kry3j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5778923, -33.93341)

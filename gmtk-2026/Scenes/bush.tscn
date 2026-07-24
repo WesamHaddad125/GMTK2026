@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b0vxtp7htroqt"]
+
+[ext_resource type="Texture2D" uid="uid://7hml0ufncamw" path="res://Assets/bush_10.png" id="1_tld8b"]
+
+[node name="Bush" type="Node3D" unique_id=1017882163]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1827050279]
+alpha_cut = 2
+texture_filter = 0
+render_priority = 1
+texture = ExtResource("1_tld8b")

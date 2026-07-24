@@ -4,6 +4,7 @@ const IDLE = "Idle"
 const RUNNING = "Running"
 const FALLING = "Falling"
 const JUMPING = "Jumping"
+const DOUBLE_JUMPING = "DoubleJumping"
  
 var player : Player
 

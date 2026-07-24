@@ -2,12 +2,16 @@ extends PlayerState
 
 func enter(previous_state_path: String, data := {}) -> void:
 	player.current_speed = player.run_speed
+	player.double_jumped = false
 	
 func physics_update(_delta: float) -> void:
-	var move_speed = player.get_move_dir().normalized() * player.current_speed 
+	var move_speed: Vector2 = player.get_move_dir().normalized() * player.current_speed 
 
-	player.velocity.x = move_speed.x * _delta
-	player.velocity.z = move_speed.y * _delta
+	var y_velocity := player.velocity.y
+	var move_velocity: Vector3 = Vector3(move_speed.x, 0.0, move_speed.y)
+	player.velocity.y = move_velocity.y
+	player.velocity = player.velocity.lerp(move_velocity, player.acceleration * _delta)
+	player.velocity.y = y_velocity
 	
 	player.move_and_slide()
 	
