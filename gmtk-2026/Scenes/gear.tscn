@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://1ti5jwnqd6yi"]
+
+[ext_resource type="Script" uid="uid://d4c37rowxn1ol" path="res://Scenes/gear.gd" id="1_7vd1c"]
+[ext_resource type="Texture2D" uid="uid://22cllqk6jmoi" path="res://Assets/Final Art/Gear.PNG" id="1_b1vib"]
+[ext_resource type="Resource" uid="uid://bkfl7k2e3hsdx" path="res://Resources/clock_gear.tres" id="2_1sowc"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qytfc"]
+radius = 2.6200001
+
+[node name="Gear" type="Area3D" unique_id=2032004751]
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_7vd1c")
+item = ExtResource("2_1sowc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=484227019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46085763, 1.5356004, 0)
+shape = SubResource("SphereShape3D_qytfc")
+
+[node name="Sprite" type="Node3D" parent="." unique_id=428713048]
+
+[node name="Sprite_Front" type="Sprite3D" parent="Sprite" unique_id=1715808681]
+transform = Transform3D(1, 0, 0, 0, 0.8883956, 0.45907873, 0, -0.45907873, 0.8883956, 0, 0, 0)
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("1_b1vib")
+
+[node name="Sprite_Back" type="Sprite3D" parent="Sprite" unique_id=1545084892]
+transform = Transform3D(1, 0, 0, 0, 0.8883956, 0.45907873, 0, -0.45907873, 0.8883956, 0, -0.2210739, -0.42781568)
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("1_b1vib")

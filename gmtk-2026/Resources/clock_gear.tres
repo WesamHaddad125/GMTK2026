@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bkfl7k2e3hsdx"]
+
+[ext_resource type="Script" uid="uid://cs6y5xmbj16v2" path="res://Resources/Item.gd" id="1_dy8oj"]
+
+[resource]
+script = ExtResource("1_dy8oj")
+name = "Clock Gear"
+metadata/_custom_type_script = "uid://cs6y5xmbj16v2"

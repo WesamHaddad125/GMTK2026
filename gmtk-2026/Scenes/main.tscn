@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c2lulu1sn2qo0" path="res://tree_mesh.tscn" id="6_6bp64"]
 [ext_resource type="AudioStream" uid="uid://0xloedxf575y" path="res://Assets/Final Art/Music/clockwork.wav" id="6_21xkr"]
 [ext_resource type="Texture2D" uid="uid://bt7q8ogpraum8" path="res://Assets/Final Art/Tree.PNG" id="6_344ge"]
+[ext_resource type="PackedScene" uid="uid://1ti5jwnqd6yi" path="res://Scenes/gear.tscn" id="8_344ge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_top_color = Color(0.740039, 0.00027087986, 0.69964755, 1)
@@ -82,7 +83,7 @@ shape = SubResource("WorldBoundaryShape3D_w8t8w")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1453958079]
 physics_interpolation_mode = 1
-transform = Transform3D(1, 0, 0, 0, 0.96592593, 0.2588191, 0, -0.2588191, 0.96592593, 0, 34.32397, 27.994946)
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881907, 0, -0.25881907, 0.9659258, 0, 34.32397, 27.994946)
 top_level = true
 
 [node name="PhantomCameraHost" type="Node" parent="Camera3D" unique_id=1689757176]
@@ -113,3 +114,6 @@ mesh = SubResource("PlaneMesh_ynf5e")
 
 [node name="TreeMesh" parent="." unique_id=1696992335 instance=ExtResource("6_6bp64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -82.4353, 0)
+
+[node name="Gear" parent="." unique_id=2032004751 instance=ExtResource("8_344ge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.8254, 7.3276434, -1.877388)

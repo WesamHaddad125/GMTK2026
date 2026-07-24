@@ -1,7 +1,10 @@
 extends CharacterBody3D
 class_name Player
 
+signal pickup(item: Item)
+
 @onready var body: AnimatedSprite3D = $Body
+@onready var gear_collect_position: Marker3D = $GearCollectPosition
 
 @export var gravity: float = 20.0
 @export var fall_gravity: float = 40.0
@@ -17,7 +20,11 @@ var last_move_dir: Vector2 = Vector2.ZERO
 var current_speed: float = 0.0
 var tween: Tween
 var double_jumped: bool = false
-var gears_collected
+var gears_collected: int = 0
+var can_move: bool = true
+
+func _ready() -> void:
+	pickup.connect(_on_pickup)
 
 func reset_tween() -> void:
 	if tween:
@@ -45,3 +52,8 @@ func _physics_process(delta: float) -> void:
 		reset_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BOUNCE)
 		tween.tween_property(body, "rotation:y", deg_to_rad(0), rotation_speed)
+
+func _on_pickup(item: Item) -> void:
+	match (item.type):
+		Global.ItemType.ClockGear:
+			gears_collected += 1

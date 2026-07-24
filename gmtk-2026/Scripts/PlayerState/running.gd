@@ -6,6 +6,9 @@ func enter(previous_state_path: String, data := {}) -> void:
 	player.body.play("run")
 	
 func physics_update(_delta: float) -> void:
+	if not player.can_move:
+		return
+		
 	var move_speed: Vector2 = player.get_move_dir().normalized() * player.current_speed 
 
 	var y_velocity := player.velocity.y

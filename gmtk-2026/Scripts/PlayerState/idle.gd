@@ -6,6 +6,9 @@ func enter(previous_state_path: String, data := {}) -> void:
 	player.body.play("idle")
 	
 func physics_update(_delta: float) -> void:
+	if not player.can_move:
+		return
+		
 	player.velocity.y -= player.gravity * _delta
 	player.move_and_slide()
 	

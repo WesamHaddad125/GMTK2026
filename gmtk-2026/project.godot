@@ -19,6 +19,7 @@ config/icon="res://Assets/icon.svg"
 
 SceneLoader="*uid://7ww5rxi8h1ll"
 PhantomCameraManager="*uid://duq6jhf6unyis"
+Global="*uid://cj57857n48dw3"
 
 [display]
 
@@ -59,7 +60,7 @@ jump={
 
 [layer_names]
 
-3d_physics/layer_1="Ground"
+3d_physics/layer_1="World"
 3d_physics/layer_2="Player"
 
 [physics]

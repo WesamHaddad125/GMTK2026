@@ -2,9 +2,11 @@ extends PlayerState
 
 func enter(previous_state_path: String, data := {}) -> void:
 	player.velocity.y = player.jump_force
-	player.clock.rotate_clock(6)
 	
 func physics_update(_delta: float) -> void:
+	if not player.can_move:
+		return
+		
 	var move_speed = player.get_move_dir().normalized() * player.current_speed 
 
 	player.velocity.y -= player.gravity * _delta
