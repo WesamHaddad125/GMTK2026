@@ -5,6 +5,10 @@ const RUNNING = "Running"
 const FALLING = "Falling"
 const JUMPING = "Jumping"
 const DOUBLE_JUMPING = "DoubleJumping"
+
+const ATTACK_1 = "Attack1"
+const ATTACK_2 = "Attack2"
+const ATTACK_3 = "Attack3"
  
 var player : Player
 

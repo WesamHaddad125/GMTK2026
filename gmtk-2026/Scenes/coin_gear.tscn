@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b28edvjij50ik"]
+
+[ext_resource type="Texture2D" uid="uid://22cllqk6jmoi" path="res://Assets/Final Art/Gear.PNG" id="3_vybhd"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qytfc"]
+radius = 0.6426663
+
+[node name="CoinGear" type="RigidBody3D" unique_id=432511278]
+collision_layer = 4
+collision_mask = 3
+mass = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=484227019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05458951, 0.24621928, 0)
+shape = SubResource("SphereShape3D_qytfc")
+
+[node name="Sprite" type="Node3D" parent="." unique_id=428713048]
+
+[node name="Sprite_Front" type="Sprite3D" parent="Sprite" unique_id=1715808681]
+transform = Transform3D(0.15, 0, 0, 0, 0.13325934, 0.06886181, 0, -0.06886181, 0.13325934, 0, 0, 0)
+modulate = Color(1, 1, 0, 1)
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("3_vybhd")
+
+[node name="Sprite_Back" type="Sprite3D" parent="Sprite" unique_id=1545084892]
+transform = Transform3D(0.15, 0, 0, 0, 0.13325934, 0.06886181, 0, -0.06886181, 0.13325934, 0, -0.051035244, -0.09876188)
+modulate = Color(1, 1, 0, 1)
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("3_vybhd")

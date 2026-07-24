@@ -5,6 +5,7 @@ signal pickup(item: Item)
 
 @onready var body: AnimatedSprite3D = $Body
 @onready var gear_collect_position: Marker3D = $GearCollectPosition
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 @export var gravity: float = 20.0
 @export var fall_gravity: float = 40.0

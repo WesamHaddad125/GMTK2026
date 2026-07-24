@@ -8,11 +8,15 @@
 [ext_resource type="Script" uid="uid://wqeb62oj5uki" path="res://Scripts/PlayerState/falling.gd" id="7_3smsa"]
 [ext_resource type="Script" uid="uid://b41qr3u8e86ht" path="res://Scripts/PlayerState/running.gd" id="8_8erm5"]
 [ext_resource type="Script" uid="uid://dfr36fc4pbhdm" path="res://Scenes/jumping.gd" id="9_f1ek2"]
+[ext_resource type="Script" uid="uid://cp2xecgsbxvux" path="res://Scenes/attack_1.gd" id="10_qqcod"]
 [ext_resource type="Script" uid="uid://dnhlyeukcxrbt" path="res://Scenes/double_jumping.gd" id="10_tx1dd"]
+[ext_resource type="Script" uid="uid://pnt2dcmmooru" path="res://Scenes/attack_2.gd" id="11_igrcy"]
 [ext_resource type="Texture2D" uid="uid://hq16bcb64uav" path="res://Assets/Final Art/Idle1.PNG" id="11_pu2lt"]
 [ext_resource type="Texture2D" uid="uid://wl46jfoiboxx" path="res://Assets/Final Art/Run1.PNG" id="12_7dp3o"]
+[ext_resource type="Script" uid="uid://dsfmgbrr370pn" path="res://Scenes/attack_3.gd" id="12_fs7ks"]
 [ext_resource type="Texture2D" uid="uid://bhvasbg8qudhw" path="res://Assets/Final Art/Idle2.PNG" id="12_ukyrk"]
 [ext_resource type="Texture2D" uid="uid://b3my272iflqqj" path="res://Assets/Final Art/Run2.PNG" id="13_h4iuc"]
+[ext_resource type="Texture2D" uid="uid://d38hv7qctxh4d" path="res://Assets/Final Art/Key.PNG" id="14_7dp3o"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w8t8w"]
 radius = 2.243164
@@ -45,6 +49,219 @@ animations = [{
 "name": &"run",
 "speed": 8.0
 }]
+
+[sub_resource type="Animation" id="Animation_7dp3o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/HandPivot/Hand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(3.9627955, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/HandPivot/Hand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/HandPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fd4e3"]
+resource_name = "attack_1"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/HandPivot/Hand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19999999, 0.58666664, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(3.9627955, 0, 0), Vector3(2.4263093, 1.2924733, 1.4666791), Vector3(0.92088914, 1.2924733, 2.1125379), Vector3(4.586212, 1.2924733, -4.012372)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/HandPivot/Hand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.19999999, 0.58666664, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-2.9802322e-08, -0.4753885, -0.6821133), Vector3(-5.0313e-08, -1.8472273, -0.6821134), Vector3(-1.0160344e-08, 1.107589, -0.68211347)]
+}
+
+[sub_resource type="Animation" id="Animation_fs7ks"]
+resource_name = "attack_1_reset"
+length = 0.43333334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/HandPivot/Hand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.39999998),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(4.586212, 1.2924733, -4.012372), Vector3(3.9627955, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/HandPivot/Hand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.39999998),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.0160344e-08, 1.107589, -0.68211347), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qqcod"]
+resource_name = "attack_2"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/HandPivot/Hand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.29999995, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(4.586212, 1.2924733, -4.012372), Vector3(1.166, 0.307, 2.113), Vector3(3.9627955, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/HandPivot/Hand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.29999995, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-1.0160344e-08, 1.107589, -0.68211347), Vector3(0, -1.8465583, -1.0053097), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_igrcy"]
+resource_name = "attack_3"
+length = 0.75
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/HandPivot/Hand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(3.9627955, 0, 0), Vector3(-1.566, 0, 4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/HandPivot/Hand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-1.3479117, -0.20103665, -2.4535642)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/HandPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.39666665, 0.6066667, 0.73333335),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.31415927, -1.5707964, 0), Vector3(-0.62831855, -3.1415927, 0), Vector3(-0.31415927, -4.712389, 0), Vector3(0, -6.2831855, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_l6n3p"]
+resource_name = "attack_3_reset"
+length = 0.75
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Body/HandPivot/Hand:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.566, 0, 4), Vector3(3.9627955, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Body/HandPivot/Hand:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.3479117, -0.20103665, -2.4535642), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/HandPivot:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.73333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -6.2831855, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fd4e3"]
+_data = {
+&"RESET": SubResource("Animation_7dp3o"),
+&"attack_1": SubResource("Animation_fd4e3"),
+&"attack_1_reset": SubResource("Animation_fs7ks"),
+&"attack_2": SubResource("Animation_qqcod"),
+&"attack_3": SubResource("Animation_igrcy"),
+&"attack_3_reset": SubResource("Animation_l6n3p")
+}
 
 [node name="Player" type="CharacterBody3D" unique_id=1236591823]
 collision_layer = 2
@@ -83,13 +300,37 @@ script = ExtResource("9_f1ek2")
 [node name="DoubleJumping" type="Node" parent="StateMachine" unique_id=417897179]
 script = ExtResource("10_tx1dd")
 
+[node name="Attack1" type="Node" parent="StateMachine" unique_id=251268601]
+script = ExtResource("10_qqcod")
+
+[node name="Attack2" type="Node" parent="StateMachine" unique_id=346127004]
+script = ExtResource("11_igrcy")
+
+[node name="Attack3" type="Node" parent="StateMachine" unique_id=1183272471]
+script = ExtResource("12_fs7ks")
+
 [node name="Body" type="AnimatedSprite3D" parent="." unique_id=1172350812]
 alpha_cut = 1
 texture_filter = 2
 render_priority = 3
 sprite_frames = SubResource("SpriteFrames_qytfc")
-animation = &"run"
-frame_progress = 0.97772837
+animation = &"idle"
+frame_progress = 0.954118
+
+[node name="HandPivot" type="Node3D" parent="Body" unique_id=1113345036]
+
+[node name="Hand" type="Marker3D" parent="Body/HandPivot" unique_id=1251680677]
+transform = Transform3D(0.99999976, 0, 0, 0, 1, 0, 0, 0, 1.0000001, 3.9627955, 0, 0)
+
+[node name="Weapon" type="Sprite3D" parent="Body/HandPivot/Hand" unique_id=526251574]
+transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -0.41099262, 1.9858329, 0.044337273)
+flip_h = true
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("14_7dp3o")
 
 [node name="GearCollectPosition" type="Marker3D" parent="." unique_id=760269407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7155874, 11.622902, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=674819869]
+libraries/ = SubResource("AnimationLibrary_fd4e3")
