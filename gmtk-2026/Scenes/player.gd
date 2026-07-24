@@ -14,6 +14,7 @@ signal pickup(item: Item)
 @export var jump_force: float = 5.0
 @export var rotation_speed: float = 0.3
 @export var dash_force: float = 10
+@export var attack_dash_force: float = 12
 @export var clock: ClockFace
 
 var current_dir: int = 1
