@@ -201,7 +201,6 @@ clock = NodePath("../ClockFace")
 spawn_point = NodePath("../SpawnPoint")
 gear_spawn = NodePath("../GearSpawn")
 gear_spawn_cam = NodePath("../GearSpawnCam")
-coins_collected = 499
 
 [node name="ClockFace" parent="." unique_id=1032388102 node_paths=PackedStringArray("start_end_game") instance=ExtResource("5_kry3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5778923, -164.62578)
@@ -225,10 +224,13 @@ mesh = SubResource("PlaneMesh_ynf5e")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -82.4353, 0)
 
 [node name="CoinGear" parent="." unique_id=432511278 instance=ExtResource("9_ynf5e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.976017, 1.0993421, -3.6630993)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.023983, 1.0993421, 11.336901)
 
 [node name="CoinGear2" parent="." unique_id=1573815321 instance=ExtResource("9_ynf5e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.48617, 1.0993421, -9.055574)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.51383, 1.0993421, -4.0555744)
+
+[node name="CoinGear3" parent="." unique_id=1533409122 instance=ExtResource("9_ynf5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.51383, 1.0993421, 0.9444256)
 
 [node name="Barrel" parent="." unique_id=1323228241 instance=ExtResource("10_hptm8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.572334, 3.6221304, 4.3475285)

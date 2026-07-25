@@ -102,10 +102,10 @@ func _on_coin_pickup(body: Node3D) -> void:
 		body.queue_free()
 		if coins_collected >= 500 and not gear_spawned:
 			gear_spawn_cam.priority = 3
+			gear_spawned = true
 			can_move = false
 			await gear_spawn_cam.tween_completed
 			await get_tree().create_timer(0.5).timeout
-			gear_spawned = true
 			var new_gear: Node3D = GEAR.instantiate()
 			get_tree().root.get_node("Main").add_child(new_gear)
 			new_gear.global_position = gear_spawn.global_position
