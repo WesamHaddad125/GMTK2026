@@ -7,6 +7,7 @@ signal pickup(item: Item)
 @onready var gear_collect_position: Marker3D = $GearCollectPosition
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var pickup_area: Area3D = $PickupArea
+@onready var hitbox: Area3D = $Body/HandPivot/Hand/Weapon/Hitbox
 
 @export var gravity: float = 20.0
 @export var fall_gravity: float = 40.0
@@ -27,9 +28,13 @@ var gears_collected: int = 0
 var can_move: bool = true
 var coins_collected: int = 0
 
+var object_encountered: bool = false
+var attack_started_still: bool = false
+
 func _ready() -> void:
 	pickup.connect(_on_pickup)
 	pickup_area.body_entered.connect(_on_coin_pickup)
+	hitbox.body_entered.connect(_on_hit)
 
 func reset_tween() -> void:
 	if tween:
@@ -67,3 +72,8 @@ func _on_coin_pickup(body: Node3D) -> void:
 	if body is CoinGear:
 		coins_collected += 1
 		body.queue_free()
+		
+func _on_hit(body:Node3D) -> void:
+	if body is Barrel:
+		object_encountered = true
+		body.hit()

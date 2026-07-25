@@ -26,7 +26,7 @@ func _physics_process(delta: float) -> void:
 		
 func _on_player_near(body: Node3D) -> void:
 	if body is Player:	
-		await get_tree().create_timer(0.4).timeout
+		await get_tree().create_timer(0.7).timeout
 		dir_to_player = (body.pickup_area.global_position - global_position).normalized()
 		player = body
 		set_collision_mask_value(2, false)

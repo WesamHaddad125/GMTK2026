@@ -51,7 +51,7 @@ animations = [{
 }]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_w8t8w"]
-size = Vector3(2.7717285, 12.2421875, 2.3841553)
+size = Vector3(2.7717285, 12.2421875, 4.264862)
 
 [sub_resource type="Animation" id="Animation_7dp3o"]
 length = 0.001
@@ -126,6 +126,18 @@ tracks/5/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector3(0.70000005, 0.7, 0.7000001)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Body/HandPivot/Hand/Weapon/Hitbox/CollisionShape3D:disabled")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_fd4e3"]
@@ -239,6 +251,18 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(-0.7766715, 0.13264503, -3.296927), Vector3(0, 0, 0)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/HandPivot/Hand/Weapon/Hitbox/CollisionShape3D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.43333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="Animation" id="Animation_qqcod"]
 resource_name = "attack_2"
@@ -318,6 +342,18 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(-0.09644875, -2.8967872, 0.9187319), Vector3(-0.09644875, -2.8967872, 0.9187319)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Body/HandPivot/Hand/Weapon/Hitbox/CollisionShape3D:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5001652, 1.0420109, 1.1976995),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false]
 }
 
 [sub_resource type="Animation" id="Animation_igrcy"]
@@ -423,6 +459,18 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector3(1.2, 1.2, 1.2), Vector3(0.7, 0.7, 0.7)]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Body/HandPivot/Hand/Weapon/Hitbox/CollisionShape3D:disabled")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fd4e3"]
 _data = {
@@ -509,10 +557,14 @@ texture = ExtResource("14_7dp3o")
 
 [node name="Hitbox" type="Area3D" parent="Body/HandPivot/Hand/Weapon" unique_id=1998558399]
 transform = Transform3D(1, 0, 0, 0, 0.98935413, 0.14552793, 0, -0.14552793, 0.98935413, -0.688851, 1.9137133e-08, -3.5800856e-09)
+collision_layer = 2
+collision_mask = 9
+monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Body/HandPivot/Hand/Weapon/Hitbox" unique_id=607494358]
-transform = Transform3D(0.8725866, 0.47881025, -0.09660887, -0.48687273, 0.8684995, -0.093078226, 0.039337948, 0.12825504, 0.9909608, 1.3079789, 2.2488546, 0.3246362)
+transform = Transform3D(0.8725868, 0.47881228, -0.096608914, -0.48687282, 0.8684968, -0.09307791, 0.039337948, 0.12825423, 0.9909601, 1.3192904, 2.2597532, 0.2086137)
 shape = SubResource("BoxShape3D_w8t8w")
+disabled = true
 
 [node name="GearCollectPosition" type="Marker3D" parent="." unique_id=760269407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7155874, 11.622902, 0)

@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://jt1s7l5abs8k"]
+
+[ext_resource type="Texture2D" uid="uid://p17d0tnnjffe" path="res://Assets/Wooden_Barrel.png" id="1_3w4xy"]
+[ext_resource type="Script" uid="uid://v7hca3hex582" path="res://Scenes/barrel.gd" id="1_m5w3l"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nyuui"]
+radius = 2.9418945
+height = 9.289917
+
+[sub_resource type="Animation" id="Animation_m5w3l"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_rp70x"]
+resource_name = "hit"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.099999994),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0.2, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1tdys"]
+_data = {
+&"RESET": SubResource("Animation_m5w3l"),
+&"hit": SubResource("Animation_rp70x")
+}
+
+[node name="Barrel" type="StaticBody3D" unique_id=1323228241]
+collision_layer = 8
+collision_mask = 3
+script = ExtResource("1_m5w3l")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1958379230]
+transform = Transform3D(6.02, 0, 0, 0, 6.02, 0, 0, 0, 6.02, 0, 0, 0)
+alpha_cut = 1
+texture_filter = 2
+texture = ExtResource("1_3w4xy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1020538590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015846252, 0.92303467, 0)
+shape = SubResource("CapsuleShape3D_nyuui")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1908724774]
+libraries/ = SubResource("AnimationLibrary_1tdys")
