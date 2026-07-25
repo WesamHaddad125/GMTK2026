@@ -3,9 +3,18 @@ extends Node3D
 @export var player: Player
 @export var fall_detector: Area3D
 
+@onready var total_gears: Label = $"CanvasLayer/GearsCollected/HBoxContainer/Total Gears"
+@onready var clock_face: ClockFace = $ClockFace
+@onready var total_money: Label = $CanvasLayer/CoinGearsCollected/HBoxContainer/TotalMoney
+
 func _ready() -> void:
 	fall_detector.body_entered.connect(_player_fell)
 	
 func _player_fell(body: Node3D) -> void:
 	if body is Player:
 		body.global_position = body.spawn_point.global_position
+
+func _process(delta: float) -> void:
+	if clock_face:
+		total_gears.text = str(12 - clock_face.get_current_time()) + " / 12"
+	total_money.text = str(player.coins_collected)

@@ -42,7 +42,7 @@ func rotate_clock(hours: int) -> void:
 	
 	tween.set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_LINEAR)
 	tween.set_parallel(true)
-	tween.tween_property(clock_big_hand, "rotation:y", deg_to_rad(final_rotation), time_to_turn * (hours / 3.0)).as_relative()
-	tween.tween_property(clock_small_hand, "rotation:y", deg_to_rad(minute_hand_rotation), time_to_turn * (hours / 3.0)).as_relative()
+	tween.tween_property(clock_big_hand, "rotation:y", deg_to_rad(-final_rotation), time_to_turn * (hours / 3.0)).as_relative()
+	tween.tween_property(clock_small_hand, "rotation:y", deg_to_rad(-minute_hand_rotation), time_to_turn * (hours / 3.0)).as_relative()
 	
 	await tween.finished

@@ -19,6 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://crrrga15lhf34" path="res://Assets/Final Art/Leaf platform.PNG" id="17_h1bgf"]
 [ext_resource type="PackedScene" uid="uid://cni68ukweo4h3" path="res://Scenes/chain.tscn" id="18_b3802"]
 [ext_resource type="PackedScene" uid="uid://cqhvco5ncubdp" path="res://Scenes/bell_platform.tscn" id="19_fevyy"]
+[ext_resource type="PackedScene" uid="uid://dk1dxqfgbyvr2" path="res://Scenes/gear_sprite.tscn" id="20_hibaj"]
+[ext_resource type="FontFile" uid="uid://nsydqbn8kefv" path="res://Assets/Final Art/Super Pencil.ttf" id="21_pdsj5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_top_color = Color(0.740039, 0.00027087986, 0.69964755, 1)
@@ -113,6 +115,22 @@ diffuse_mode = 3
 albedo_color = Color(1, 0.5411765, 0.9411765, 1)
 albedo_texture = ExtResource("17_h1bgf")
 texture_filter = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pdsj5"]
+bg_color = Color(0.2858117, 0.18097195, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.024012612, 0.29341274, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_hibaj"]
+font = ExtResource("21_pdsj5")
+font_size = 21
 
 [node name="Main" type="Node3D" unique_id=816862343 node_paths=PackedStringArray("player", "fall_detector")]
 script = ExtResource("1_jkdf5")
@@ -416,4 +434,118 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -32, 135)
 [node name="BellPlatform" parent="." unique_id=1593272060 instance=ExtResource("19_fevyy")]
 transform = Transform3D(0.865, 0, 0, 0, 0.865, 0, 0, 0, 0.865, 3, 2, -555)
 
+[node name="GearSprite" parent="." unique_id=1339549843 instance=ExtResource("20_hibaj")]
+transform = Transform3D(7.92, 0, 0, 0, 7.92, 0, 0, 0, 7.92, -113, 12, -291)
+
+[node name="GearSprite2" parent="." unique_id=1471985893 instance=ExtResource("20_hibaj")]
+transform = Transform3D(4.885, 0, 0, 0, 4.885, 0, 0, 0, 4.885, -97, 12, -337)
+direction = -1
+
+[node name="GearSprite3" parent="." unique_id=76314184 instance=ExtResource("20_hibaj")]
+transform = Transform3D(2.73, 0, 0, 0, 2.73, 0, 0, 0, 2.73, -126, 12, -347)
+
+[node name="GearSprite4" parent="." unique_id=492848847 instance=ExtResource("20_hibaj")]
+transform = Transform3D(5.600285, 0, -5.600285, 0, 7.9199996, 0, 5.600285, 0, 5.600285, 93.64955, 12, 15.738512)
+
+[node name="GearSprite5" parent="." unique_id=2011869430 instance=ExtResource("20_hibaj")]
+transform = Transform3D(3.4542167, 0, -3.4542167, 0, 4.885, 0, 3.4542167, 0, 3.4542167, 133.09549, 7.8893013, -18.248558)
+direction = -1
+
+[node name="GearSprite6" parent="." unique_id=1884736350 instance=ExtResource("20_hibaj")]
+transform = Transform3D(1.9304014, 0, -1.9304014, 0, 2.73, 0, 1.9304014, 0, 1.9304014, 134.07022, 5.628709, -49.32841)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1453319937]
+
+[node name="GearsCollected" type="Panel" parent="CanvasLayer" unique_id=135735689]
+custom_minimum_size = Vector2(128, 64)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pdsj5")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/GearsCollected" unique_id=1091413227]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Total Gears" type="Label" parent="CanvasLayer/GearsCollected/HBoxContainer" unique_id=976889559]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "0 / 12"
+label_settings = SubResource("LabelSettings_hibaj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer/GearsCollected/HBoxContainer" unique_id=1915659822]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/GearsCollected/HBoxContainer/SubViewportContainer" unique_id=247263085]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(64, 64)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="CanvasLayer/GearsCollected/HBoxContainer/SubViewportContainer/SubViewport" unique_id=959033314]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2000, -34.440872, 1.254282)
+
+[node name="Gear" parent="CanvasLayer/GearsCollected/HBoxContainer/SubViewportContainer/SubViewport" unique_id=1128484258 instance=ExtResource("8_344ge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2000, -36.55296, -12.102926)
+
+[node name="CoinGearsCollected" type="Panel" parent="CanvasLayer" unique_id=1667147177]
+custom_minimum_size = Vector2(128, 64)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -64.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pdsj5")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/CoinGearsCollected" unique_id=314818963]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TotalMoney" type="Label" parent="CanvasLayer/CoinGearsCollected/HBoxContainer" unique_id=763950171]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "0"
+label_settings = SubResource("LabelSettings_hibaj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer/CoinGearsCollected/HBoxContainer" unique_id=215398858]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/CoinGearsCollected/HBoxContainer/SubViewportContainer" unique_id=1022757057]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(64, 64)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="CanvasLayer/CoinGearsCollected/HBoxContainer/SubViewportContainer/SubViewport" unique_id=401017357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3000, -34.440872, 1.254282)
+
+[node name="Gear" parent="CanvasLayer/CoinGearsCollected/HBoxContainer/SubViewportContainer/SubViewport" unique_id=907609203 instance=ExtResource("8_344ge")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 3000, -36.55296, -12.102926)
+
+[node name="Sprite_Front" parent="CanvasLayer/CoinGearsCollected/HBoxContainer/SubViewportContainer/SubViewport/Gear/Sprite" parent_id_path=PackedInt32Array(907609203, 428713048) index="0" unique_id=1715808681]
+modulate = Color(1, 1, 0, 1)
+
+[node name="Sprite_Back" parent="CanvasLayer/CoinGearsCollected/HBoxContainer/SubViewportContainer/SubViewport/Gear/Sprite" parent_id_path=PackedInt32Array(907609203, 428713048) index="1" unique_id=1545084892]
+modulate = Color(1, 1, 0, 1)
+
 [editable path="LeafPlatform20"]
+[editable path="CanvasLayer/CoinGearsCollected/HBoxContainer/SubViewportContainer/SubViewport/Gear"]
