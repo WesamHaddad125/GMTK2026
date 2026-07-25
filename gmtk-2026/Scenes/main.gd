@@ -9,6 +9,11 @@ extends Node3D
 
 func _ready() -> void:
 	fall_detector.body_entered.connect(_player_fell)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+func _input(event):
+	if event.is_action_pressed("ui_cancel"):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
 func _player_fell(body: Node3D) -> void:
 	if body is Player:
