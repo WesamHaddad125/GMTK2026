@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://v7hca3hex582" path="res://Scenes/barrel.gd" id="1_m5w3l"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nyuui"]
-radius = 2.9418945
-height = 9.289917
+radius = 5.0
+height = 10.0
 
 [sub_resource type="Animation" id="Animation_m5w3l"]
 length = 0.001
@@ -56,7 +56,7 @@ texture_filter = 2
 texture = ExtResource("1_3w4xy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1020538590]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015846252, 0.92303467, 0)
+transform = Transform3D(0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, 0.25881907, 0.015846252, 1.9230347, 0)
 shape = SubResource("CapsuleShape3D_nyuui")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1908724774]

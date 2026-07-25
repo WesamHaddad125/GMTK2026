@@ -3,6 +3,8 @@ class_name Player
 
 signal pickup(item: Item)
 
+const GEAR = preload("uid://1ti5jwnqd6yi")
+
 @onready var body: AnimatedSprite3D = $Body
 @onready var gear_collect_position: Marker3D = $GearCollectPosition
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -23,18 +25,22 @@ signal pickup(item: Item)
 @export var attack_dash_force: float = 12
 @export var clock: ClockFace
 @export var spawn_point: Node3D
-
+@export var gear_spawn: Node3D
+@export var gear_spawn_cam: PhantomCamera3D
+@export var coins_collected: int = 0
+@export var gears_collected: int = 0
 var current_dir: int = 1
 var last_move_dir: Vector2 = Vector2.ZERO
 var current_speed: float = 0.0
 var tween: Tween
 var double_jumped: bool = false
-@export var gears_collected: int = 0
+
 var can_move: bool = true
-var coins_collected: int = 0
+
 
 var object_encountered: bool = false
 var attack_started_still: bool = false
+var gear_spawned: bool = false
 
 func _ready() -> void:
 	global_position = spawn_point.global_position
@@ -94,6 +100,20 @@ func _on_coin_pickup(body: Node3D) -> void:
 	if body is CoinGear:
 		coins_collected += 1
 		body.queue_free()
+		if coins_collected >= 500 and not gear_spawned:
+			gear_spawn_cam.priority = 3
+			can_move = false
+			await gear_spawn_cam.tween_completed
+			await get_tree().create_timer(0.5).timeout
+			gear_spawned = true
+			var new_gear: Node3D = GEAR.instantiate()
+			get_tree().root.get_node("Main").add_child(new_gear)
+			new_gear.global_position = gear_spawn.global_position
+			await get_tree().create_timer(2).timeout
+			gear_spawn_cam.priority = 0
+			await camera.tween_completed
+			can_move = true
+			
 		
 func _on_hit(body:Node3D) -> void:
 	if body is Barrel:

@@ -128,6 +128,10 @@ corner_radius_bottom_left = 5
 font = ExtResource("21_pdsj5")
 font_size = 21
 
+[sub_resource type="Resource" id="Resource_ee4r6"]
+script = ExtResource("22_gt3je")
+transition = 4
+
 [node name="Main" type="Node3D" unique_id=816862343 node_paths=PackedStringArray("player", "fall_detector")]
 script = ExtResource("1_jkdf5")
 player = NodePath("Player")
@@ -191,10 +195,13 @@ process_physics_priority = 300
 script = ExtResource("2_jjvhh")
 metadata/_custom_type_script = "uid://bd046eokvcnu2"
 
-[node name="Player" parent="." unique_id=1236591823 node_paths=PackedStringArray("clock", "spawn_point") instance=ExtResource("3_8gbba")]
+[node name="Player" parent="." unique_id=1236591823 node_paths=PackedStringArray("clock", "spawn_point", "gear_spawn", "gear_spawn_cam") instance=ExtResource("3_8gbba")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 25.3732, 0)
 clock = NodePath("../ClockFace")
 spawn_point = NodePath("../SpawnPoint")
+gear_spawn = NodePath("../GearSpawn")
+gear_spawn_cam = NodePath("../GearSpawnCam")
+coins_collected = 499
 
 [node name="ClockFace" parent="." unique_id=1032388102 node_paths=PackedStringArray("start_end_game") instance=ExtResource("5_kry3j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5778923, -164.62578)
@@ -216,9 +223,6 @@ mesh = SubResource("PlaneMesh_ynf5e")
 
 [node name="TreeMesh" parent="." unique_id=1696992335 instance=ExtResource("6_6bp64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -82.4353, 0)
-
-[node name="Gear" parent="." unique_id=2032004751 instance=ExtResource("8_344ge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.8254, 7.3276434, -1.877388)
 
 [node name="CoinGear" parent="." unique_id=432511278 instance=ExtResource("9_ynf5e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.976017, 1.0993421, -3.6630993)
@@ -488,7 +492,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2000, -34.440872, 1.254282)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2000, -36.55296, -12.102926)
 
 [node name="CoinGearsCollected" type="Panel" parent="CanvasLayer" unique_id=1667147177]
-custom_minimum_size = Vector2(128, 64)
+custom_minimum_size = Vector2(178.615, 64)
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -502,14 +506,14 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_pdsj5")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/CoinGearsCollected" unique_id=314818963]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 176.61499
+offset_bottom = 64.0
 
 [node name="TotalMoney" type="Label" parent="CanvasLayer/CoinGearsCollected/HBoxContainer" unique_id=763950171]
-custom_minimum_size = Vector2(64, 64)
+custom_minimum_size = Vector2(109.82, 64)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "0"
+text = "0 / 500"
 label_settings = SubResource("LabelSettings_hibaj")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -539,6 +543,45 @@ modulate = Color(1, 1, 0, 1)
 
 [node name="Gear6" parent="." unique_id=1422887288 instance=ExtResource("8_344ge")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -184, 11, -135)
+
+[node name="Barrel4" parent="." unique_id=2122307526 instance=ExtResource("10_hptm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 192, 52, -328)
+
+[node name="Barrel5" parent="." unique_id=751010767 instance=ExtResource("10_hptm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 186, 52, -333)
+
+[node name="Barrel6" parent="." unique_id=1761015529 instance=ExtResource("10_hptm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 177, 52, -322)
+
+[node name="Barrel7" parent="." unique_id=1125371518 instance=ExtResource("10_hptm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 183, 52, -319)
+
+[node name="Barrel8" parent="." unique_id=443469470 instance=ExtResource("10_hptm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -202, 4, -338)
+
+[node name="Barrel9" parent="." unique_id=1192129917 instance=ExtResource("10_hptm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -188, 4, -334)
+
+[node name="Barrel10" parent="." unique_id=2097880773 instance=ExtResource("10_hptm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -197, 4, -342)
+
+[node name="Barrel11" parent="." unique_id=1884724879 instance=ExtResource("10_hptm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 84, 50)
+
+[node name="Barrel12" parent="." unique_id=898336112 instance=ExtResource("10_hptm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 84, 44)
+
+[node name="Barrel13" parent="." unique_id=659532012 instance=ExtResource("10_hptm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 84, 48)
+
+[node name="GearSpawn" type="Marker3D" parent="." unique_id=290265101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 18, -368)
+
+[node name="GearSpawnCam" type="Node3D" parent="." unique_id=1986697387]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, -2, 79.84924, -294.15076)
+script = ExtResource("21_ee4r6")
+tween_resource = SubResource("Resource_ee4r6")
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 
 [editable path="LeafPlatform20"]
 [editable path="CanvasLayer/CoinGearsCollected/HBoxContainer/SubViewportContainer/SubViewport/Gear"]

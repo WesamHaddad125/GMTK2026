@@ -7,6 +7,7 @@ extends Node3D
 @onready var clock_face: ClockFace = $ClockFace
 @onready var total_money: Label = $CanvasLayer/CoinGearsCollected/HBoxContainer/TotalMoney
 @onready var start_end_game_cam: PhantomCamera3D = $StartEndGameCam
+@onready var gear_spawn: Marker3D = $GearSpawn
 
 func _ready() -> void:
 	player.can_move = false
@@ -29,4 +30,6 @@ func _player_fell(body: Node3D) -> void:
 func _process(delta: float) -> void:
 	if clock_face:
 		total_gears.text = str((12 - clock_face.get_current_time())/2) + " / 6"
-	total_money.text = str(player.coins_collected)
+	total_money.text = str(player.coins_collected) + " / 500"
+	
+	
