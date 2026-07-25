@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://e3021p4ebnt3"]
+
+[ext_resource type="Texture2D" uid="uid://bt7q8ogpraum8" path="res://Assets/Final Art/Tree.PNG" id="1_31fp4"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w8t8w"]
+size = Vector2(2360, 1640)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6b1hv"]
+transparency = 4
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("1_31fp4")
+texture_filter = 2
+stencil_flags = 2
+stencil_outline_thickness = 42.225
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n8tm5"]
+size = Vector3(20.274002, 2, 30.653252)
+
+[node name="LeafPlatform" type="StaticBody3D" unique_id=1783182738]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1838899893]
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.065, 47.657005, 0, 0)
+mesh = SubResource("PlaneMesh_w8t8w")
+surface_material_override/0 = SubResource("StandardMaterial3D_6b1hv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1782397865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24356747, 0, 2.3857079)
+shape = SubResource("BoxShape3D_n8tm5")

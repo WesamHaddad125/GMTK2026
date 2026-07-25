@@ -495,7 +495,7 @@ script = ExtResource("1_fkybt")
 gravity = 100.0
 fall_gravity = 200.0
 run_speed = 80.0
-jump_force = 40.0
+jump_force = 50.0
 dash_force = 70.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=989338745]

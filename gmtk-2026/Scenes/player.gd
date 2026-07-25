@@ -18,6 +18,7 @@ signal pickup(item: Item)
 @export var dash_force: float = 10
 @export var attack_dash_force: float = 12
 @export var clock: ClockFace
+@export var spawn_point: Node3D
 
 var current_dir: int = 1
 var last_move_dir: Vector2 = Vector2.ZERO
@@ -32,6 +33,7 @@ var object_encountered: bool = false
 var attack_started_still: bool = false
 
 func _ready() -> void:
+	global_position = spawn_point.global_position
 	pickup.connect(_on_pickup)
 	pickup_area.body_entered.connect(_on_coin_pickup)
 	hitbox.body_entered.connect(_on_hit)

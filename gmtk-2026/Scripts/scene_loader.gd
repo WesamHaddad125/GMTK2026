@@ -7,7 +7,7 @@ var loading_screen: PackedScene = preload("uid://cx38c8enymwe2")
 var loaded_resource: PackedScene
 var scene_path: String
 var progress: Array = []
-var use_sub_threads: bool = true
+var use_sub_threads: bool = false
 
 func _ready() -> void:
 	set_process(false)

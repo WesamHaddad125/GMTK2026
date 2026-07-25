@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cdyhqlsjysbxh"]
+
+[ext_resource type="Script" uid="uid://bbiwecupn5yaj" path="res://Scenes/clock_key_platform.gd" id="1_ei56w"]
+[ext_resource type="Texture2D" uid="uid://d38hv7qctxh4d" path="res://Assets/Final Art/Key.PNG" id="1_tcdjm"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w8t8w"]
+size = Vector2(1640, 2360)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6b1hv"]
+transparency = 4
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("1_tcdjm")
+texture_filter = 2
+stencil_flags = 2
+stencil_outline_thickness = 42.225
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n8tm5"]
+size = Vector3(20.274002, 2, 64.65898)
+
+[node name="ClockKeyPlatform" type="AnimatableBody3D" unique_id=1993173800]
+sync_to_physics = false
+script = ExtResource("1_ei56w")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1838899893]
+transform = Transform3D(0.056730166, 0, -0.03172835, 0, 0.065, 0, 0.03172835, 0, 0.056730166, -2.7987785, 0, 0)
+mesh = SubResource("PlaneMesh_w8t8w")
+surface_material_override/0 = SubResource("StandardMaterial3D_6b1hv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1782397865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.24356747, 0, 0.3121996)
+shape = SubResource("BoxShape3D_n8tm5")
