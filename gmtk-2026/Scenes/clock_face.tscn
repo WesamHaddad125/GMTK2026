@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_iqdku"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="5_mst0f"]
 [ext_resource type="Texture2D" uid="uid://cctg7iqysc0fv" path="res://Assets/Final Art/ClockUpdated.PNG" id="6_mst0f"]
+[ext_resource type="Texture2D" uid="uid://ciojvcyqdmlqs" path="res://Assets/Final Art/Cuckoo1.PNG" id="7_gix76"]
+[ext_resource type="Texture2D" uid="uid://cfdyoalbk56rt" path="res://Assets/Final Art/Cuckoo2.PNG" id="8_ytctx"]
 
 [sub_resource type="Resource" id="Resource_cqtfa"]
 script = ExtResource("5_mst0f")
@@ -22,6 +24,35 @@ render_priority = 1
 transparency = 4
 diffuse_mode = 3
 albedo_texture = ExtResource("6_mst0f")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mst0f"]
+albedo_color = Color(0.76862746, 0.43529412, 0.37254903, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_qytfc"]
+material = SubResource("StandardMaterial3D_mst0f")
+size = Vector2(100, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cqtfa"]
+albedo_color = Color(0.76862746, 0.43529412, 0.37254903, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nyuui"]
+material = SubResource("StandardMaterial3D_cqtfa")
+top_radius = 50.0
+bottom_radius = 50.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mst0f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_gix76")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ytctx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
 
 [node name="ClockFace" type="Node3D" unique_id=1032388102]
 script = ExtResource("1_4btld")
@@ -49,3 +80,22 @@ shape = SubResource("CylinderShape3D_w8t8w")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -22)
 mesh = SubResource("PlaneMesh_w8t8w")
 surface_material_override/0 = SubResource("StandardMaterial3D_em0sx")
+
+[node name="CukooNest" type="Node3D" parent="." unique_id=1696677903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.07802963, -195.28423)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="CukooNest" unique_id=370976026]
+mesh = SubResource("PlaneMesh_qytfc")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="CukooNest" unique_id=1090200073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -50)
+mesh = SubResource("CylinderMesh_nyuui")
+
+[node name="CukooBird" type="AnimatedSprite3D" parent="CukooNest" unique_id=1242777117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -132.17833, 0)
+pixel_size = 0.1
+axis = 1
+texture_filter = 2
+sprite_frames = SubResource("SpriteFrames_mst0f")
+autoplay = "default"
+frame_progress = 0.5493492

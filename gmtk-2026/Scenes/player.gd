@@ -9,6 +9,7 @@ signal pickup(item: Item)
 @onready var pickup_area: Area3D = $PickupArea
 @onready var hitbox: Area3D = $Body/HandPivot/Hand/Weapon/Hitbox
 @onready var camera_pivot: Node3D = $CameraPivot
+@onready var camera: PhantomCamera3D = $CameraPivot/PhantomCamera3D
 
 @export var gravity: float = 20.0
 @export var fall_gravity: float = 40.0
@@ -26,7 +27,7 @@ var last_move_dir: Vector2 = Vector2.ZERO
 var current_speed: float = 0.0
 var tween: Tween
 var double_jumped: bool = false
-var gears_collected: int = 0
+@export var gears_collected: int = 0
 var can_move: bool = true
 var coins_collected: int = 0
 

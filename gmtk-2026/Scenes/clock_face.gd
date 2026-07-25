@@ -6,11 +6,14 @@ var tween: Tween
 @onready var clock_small_hand: Node3D = $ClockSmallHand
 @onready var camera: PhantomCamera3D = $Camera
 @onready var dropoff_area: Area3D = $"Dropoff Area"
+@onready var cukoo_bird: AnimatedSprite3D = $CukooNest/CukooBird
 
-@export var time_to_turn: float = 2.0
+@export var time_to_turn: float = 1.5
+@export var start_end_game: PhantomCamera3D
 
 var current_rotation: float = 0
 var degrees_per_hour: float = 360 / 12
+var bird_tween: Tween
 
 func _ready() -> void:
 	dropoff_area.body_entered.connect(_on_gear_drop_off)
@@ -22,8 +25,26 @@ func _on_gear_drop_off(body: Node3D) -> void:
 			await camera.tween_completed
 			rotate_clock(body.gears_collected)
 			await get_tree().create_timer(time_to_turn * (body.gears_collected / 3.0) + 2).timeout
-			body.gears_collected = 0
-			camera.priority = 0
+			
+			print(get_current_time())
+			if get_current_time() != 0:
+				# game not over continue 
+				body.gears_collected = 0
+				camera.priority = 0
+			else:
+				# End game
+				body.can_move = false
+				start_end_game.priority = 3
+				await start_end_game.tween_completed
+				
+				bird_tween = create_tween()
+				bird_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_ELASTIC)
+				bird_tween.set_loops()
+				bird_tween.tween_property(cukoo_bird, "position:y", randi_range(100, 160), 0.5)
+				bird_tween.tween_interval(0.6)
+				bird_tween.set_trans(Tween.TRANS_SPRING)
+				bird_tween.tween_property(cukoo_bird, "position:y", -10, 0.5)
+				bird_tween.tween_interval(0.2)
 
 func reset_tween() -> void:
 	if tween:

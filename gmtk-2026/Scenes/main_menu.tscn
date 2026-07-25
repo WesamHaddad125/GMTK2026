@@ -1,26 +1,84 @@
 [gd_scene format=3 uid="uid://c7omfug6o77vj"]
 
 [ext_resource type="Script" uid="uid://b31asjngj2r7q" path="res://Scripts/main_menu.gd" id="1_06t4h"]
+[ext_resource type="Texture2D" uid="uid://dygix7cy4bvoj" path="res://Assets/Final Art/Map.PNG" id="2_48xlc"]
+[ext_resource type="FontFile" uid="uid://dtg57yo6eoaa0" path="res://Assets/Final Art/SaintCarell_PERSONAL_USE_ONLY.otf" id="3_1ehe0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n1mt3"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_48xlc"]
+font = ExtResource("3_1ehe0")
+font_size = 70
 
 [node name="MainMenu" type="Node2D" unique_id=1816019636 node_paths=PackedStringArray("play_button")]
 script = ExtResource("1_06t4h")
 initial_scene = &"uid://bs8s04pdoy5r0"
-play_button = NodePath("CanvasLayer/Button")
+play_button = NodePath("CanvasLayer/HBoxContainer/VBoxContainer/CenterContainer/Button")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1287918604]
 
-[node name="Button" type="Button" parent="CanvasLayer" unique_id=1062266380]
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=532932481]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+color = Color(0.02745098, 0.21176471, 0.10980392, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1851834340]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer2" type="CenterContainer" parent="CanvasLayer/HBoxContainer" unique_id=34582368]
+custom_minimum_size = Vector2(585.39, 590)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/HBoxContainer/CenterContainer2" unique_id=2049707379]
+custom_minimum_size = Vector2(410, 590)
+layout_mode = 2
+texture = ExtResource("2_48xlc")
+expand_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/HBoxContainer" unique_id=2013013000]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Panel" type="Panel" parent="CanvasLayer/HBoxContainer/VBoxContainer" unique_id=179681866]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_n1mt3")
+
+[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer/VBoxContainer/Panel" unique_id=508920884]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -48.0
-offset_top = -15.5
-offset_right = 48.0
-offset_bottom = 15.5
+offset_left = -41.5
+offset_top = -11.5
+offset_right = 41.5
+offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
+text = "Clocketeer"
+label_settings = SubResource("LabelSettings_48xlc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/HBoxContainer/VBoxContainer" unique_id=1570509330]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="CanvasLayer/HBoxContainer/VBoxContainer/CenterContainer" unique_id=1062266380]
+custom_minimum_size = Vector2(200, 100)
+layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("3_1ehe0")
+theme_override_font_sizes/font_size = 30
 text = "Start Game"

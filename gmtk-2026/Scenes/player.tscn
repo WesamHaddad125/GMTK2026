@@ -24,6 +24,8 @@ height = 16.358887
 
 [sub_resource type="Resource" id="Resource_sweqy"]
 script = ExtResource("3_fkybt")
+duration = 2.0
+transition = 4
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qytfc"]
 animations = [{
@@ -497,6 +499,7 @@ fall_gravity = 200.0
 run_speed = 80.0
 jump_force = 50.0
 dash_force = 70.0
+gears_collected = 12
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=989338745]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74948657, -0.08911133, 0)
