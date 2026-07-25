@@ -24,7 +24,7 @@ func physics_update(_delta: float) -> void:
 		attack_queued = true
 	player.move_and_slide()
 	
-func _on_animation_finished(anim_name: StringName) -> void:
+func _on_animation_finished(_anim_name: StringName) -> void:
 	if attack_queued:
 		finished.emit(ATTACK_3)
 	else:

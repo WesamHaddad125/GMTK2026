@@ -10,6 +10,8 @@ signal pickup(item: Item)
 @onready var hitbox: Area3D = $Body/HandPivot/Hand/Weapon/Hitbox
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var camera: PhantomCamera3D = $CameraPivot/PhantomCamera3D
+@onready var shadow_cast: RayCast3D = $ShadowCast
+@onready var shadow: MeshInstance3D = $Shadow
 
 @export var gravity: float = 20.0
 @export var fall_gravity: float = 40.0
@@ -65,6 +67,8 @@ func _input(event: InputEvent) -> void:
 		
 		
 func _physics_process(delta: float) -> void:
+	cast_shadow(delta)
+	
 	var move_dir: Vector2 = get_move_dir()
 	
 	if move_dir != Vector2.ZERO:
@@ -95,3 +99,8 @@ func _on_hit(body:Node3D) -> void:
 	if body is Barrel:
 		object_encountered = true
 		body.hit()
+		
+func cast_shadow(delta: float) -> void:
+	var floor: Node3D = shadow_cast.get_collider()
+	if floor:
+		shadow.global_position.y = shadow_cast.get_collision_point().y

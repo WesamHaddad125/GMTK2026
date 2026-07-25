@@ -465,7 +465,7 @@ offset_bottom = 40.0
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "0 / 12"
+text = "0 / 6"
 label_settings = SubResource("LabelSettings_hibaj")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -536,6 +536,9 @@ modulate = Color(1, 1, 0, 1)
 
 [node name="Sprite_Back" parent="CanvasLayer/CoinGearsCollected/HBoxContainer/SubViewportContainer/SubViewport/Gear/Sprite" parent_id_path=PackedInt32Array(907609203, 428713048) index="1" unique_id=1545084892]
 modulate = Color(1, 1, 0, 1)
+
+[node name="Gear6" parent="." unique_id=1422887288 instance=ExtResource("8_344ge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -184, 11, -135)
 
 [editable path="LeafPlatform20"]
 [editable path="CanvasLayer/CoinGearsCollected/HBoxContainer/SubViewportContainer/SubViewport/Gear"]

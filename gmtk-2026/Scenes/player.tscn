@@ -490,6 +490,17 @@ _data = {
 [sub_resource type="SphereShape3D" id="SphereShape3D_w8t8w"]
 radius = 2.2885785
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qqcod"]
+transparency = 4
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0.64705884)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nyuui"]
+material = SubResource("StandardMaterial3D_qqcod")
+top_radius = 2.5
+bottom_radius = 2.5
+height = 0.01
+
 [node name="Player" type="CharacterBody3D" unique_id=1236591823]
 collision_layer = 2
 collision_mask = 3
@@ -499,7 +510,6 @@ fall_gravity = 200.0
 run_speed = 80.0
 jump_force = 50.0
 dash_force = 70.0
-gears_collected = 12
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=989338745]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74948657, -0.08911133, 0)
@@ -585,3 +595,13 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PickupArea" unique_id=1125973005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5288253, 0, 0)
 shape = SubResource("SphereShape3D_w8t8w")
+
+[node name="Shadow" type="MeshInstance3D" parent="." unique_id=1013721452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.7024495, -0.41434216, -7.7302413, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_nyuui")
+
+[node name="ShadowCast" type="RayCast3D" parent="." unique_id=631069491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72156, 0.3927765, 0)
+target_position = Vector3(0, -300, 0)
+collision_mask = 13

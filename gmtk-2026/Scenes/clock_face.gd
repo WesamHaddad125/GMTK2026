@@ -23,7 +23,7 @@ func _on_gear_drop_off(body: Node3D) -> void:
 		if body.gears_collected != 0:
 			camera.priority = 2
 			await camera.tween_completed
-			rotate_clock(body.gears_collected)
+			rotate_clock(body.gears_collected * 2)
 			await get_tree().create_timer(time_to_turn * (body.gears_collected / 3.0) + 2).timeout
 			
 			print(get_current_time())

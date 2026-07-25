@@ -28,5 +28,5 @@ func _player_fell(body: Node3D) -> void:
 
 func _process(delta: float) -> void:
 	if clock_face:
-		total_gears.text = str(12 - clock_face.get_current_time()) + " / 12"
+		total_gears.text = str((12 - clock_face.get_current_time())/2) + " / 6"
 	total_money.text = str(player.coins_collected)
