@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ceq64gxbpgjdk"]
+
+[ext_resource type="Texture2D" uid="uid://g6f4w5xhr8sh" path="res://Assets/Final Art/PineconePlatform.PNG" id="1_wn22t"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w8t8w"]
+size = Vector2(2360, 1640)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6b1hv"]
+transparency = 4
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("1_wn22t")
+texture_filter = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yon5a"]
+size = Vector3(27.870625, 2, 58.173584)
+
+[node name="ConePlatform" type="StaticBody3D" unique_id=1783182738]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1838899893]
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.065, 0, 0, 0)
+mesh = SubResource("PlaneMesh_w8t8w")
+surface_material_override/0 = SubResource("StandardMaterial3D_6b1hv")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=753172985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8303127, 0, -5.2957764)
+shape = SubResource("BoxShape3D_yon5a")

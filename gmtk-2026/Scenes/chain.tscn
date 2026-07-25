@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cni68ukweo4h3"]
+
+[ext_resource type="Script" uid="uid://c7w15sv7mdpx7" path="res://Scenes/tree.gd" id="1_3k87m"]
+[ext_resource type="Texture2D" uid="uid://cjn8dpscaqfya" path="res://Assets/Final Art/chain.png" id="2_3k87m"]
+
+[node name="Chain" type="Node3D" unique_id=1017882163]
+script = ExtResource("1_3k87m")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1827050279]
+transform = Transform3D(8, 0, 0, 0, 8, 0, 0, 0, 8, 0, 0, 0)
+offset = Vector2(117.095, 900)
+axis = 1
+alpha_cut = 1
+render_priority = 1
+texture = ExtResource("2_3k87m")

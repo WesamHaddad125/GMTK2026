@@ -502,7 +502,9 @@ dash_force = 70.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.74948657, -0.08911133, 0)
 shape = SubResource("CapsuleShape3D_w8t8w")
 
-[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=641211523]
+[node name="CameraPivot" type="Node3D" parent="." unique_id=177002043]
+
+[node name="PhantomCamera3D" type="Node3D" parent="CameraPivot" unique_id=641211523]
 transform = Transform3D(1, 0, 0, 0, 0.86602545, 0.5000001, 0, -0.5000001, 0.86602545, 0, 12.950771, 27.994946)
 script = ExtResource("2_vgqql")
 priority = 1

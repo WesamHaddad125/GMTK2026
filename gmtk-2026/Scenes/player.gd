@@ -8,6 +8,7 @@ signal pickup(item: Item)
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var pickup_area: Area3D = $PickupArea
 @onready var hitbox: Area3D = $Body/HandPivot/Hand/Weapon/Hitbox
+@onready var camera_pivot: Node3D = $CameraPivot
 
 @export var gravity: float = 20.0
 @export var fall_gravity: float = 40.0
@@ -44,10 +45,24 @@ func reset_tween() -> void:
 	tween = create_tween()
 
 func get_move_dir() -> Vector2:
-	var move_dir = Input.get_vector("left", "right", "up", "down")
-	
-	return move_dir
+	var move_dir: Vector2
+	if camera_pivot.rotation_degrees.y == 180:
+		move_dir = Input.get_vector("right", "left", "down", "up")
+	else:
+		move_dir = Input.get_vector("left", "right", "up", "down")
 
+	return move_dir
+	
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("rotate_camera"):
+		var rotation_tween: Tween = create_tween()
+		rotation_tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BOUNCE)
+		if camera_pivot.rotation_degrees.y == 180:
+			rotation_tween.tween_property(camera_pivot, "rotation:y", deg_to_rad(0), rotation_speed / 2)
+		else:
+			rotation_tween.tween_property(camera_pivot, "rotation:y", deg_to_rad(180), rotation_speed / 2)
+		
+		
 func _physics_process(delta: float) -> void:
 	var move_dir: Vector2 = get_move_dir()
 	

@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cchscwc55hs3y" path="res://Scenes/main.gd" id="1_jkdf5"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://cr3l7x8g53tq4" path="res://Scenes/player.tscn" id="3_8gbba"]
+[ext_resource type="Material" uid="uid://betp3w75ie0ps" path="res://clock_brown.tres" id="3_k12tt"]
 [ext_resource type="PackedScene" uid="uid://7ijeuhmq02r" path="res://Scenes/clock_face.tscn" id="5_kry3j"]
 [ext_resource type="PackedScene" uid="uid://c2lulu1sn2qo0" path="res://tree_mesh.tscn" id="6_6bp64"]
 [ext_resource type="AudioStream" uid="uid://0xloedxf575y" path="res://Assets/Final Art/Music/clockwork.wav" id="6_21xkr"]
@@ -14,6 +15,10 @@
 [ext_resource type="PackedScene" uid="uid://bom88boog7321" path="res://Scenes/leaf_platform.tscn" id="11_d1ilt"]
 [ext_resource type="PackedScene" uid="uid://e3021p4ebnt3" path="res://Scenes/tree_platform.tscn" id="12_6iyac"]
 [ext_resource type="PackedScene" uid="uid://cdyhqlsjysbxh" path="res://Scenes/clock_key_platform.tscn" id="13_fdnlq"]
+[ext_resource type="PackedScene" uid="uid://ceq64gxbpgjdk" path="res://Scenes/cone_platform.tscn" id="15_wsu2k"]
+[ext_resource type="Texture2D" uid="uid://crrrga15lhf34" path="res://Assets/Final Art/Leaf platform.PNG" id="17_h1bgf"]
+[ext_resource type="PackedScene" uid="uid://cni68ukweo4h3" path="res://Scenes/chain.tscn" id="18_b3802"]
+[ext_resource type="PackedScene" uid="uid://cqhvco5ncubdp" path="res://Scenes/bell_platform.tscn" id="19_fevyy"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
 sky_top_color = Color(0.740039, 0.00027087986, 0.69964755, 1)
@@ -41,6 +46,25 @@ texture_filter = 0
 [sub_resource type="BoxShape3D" id="BoxShape3D_fdnlq"]
 size = Vector3(451, 1, 689)
 
+[sub_resource type="BoxMesh" id="BoxMesh_w8t8w"]
+material = ExtResource("3_k12tt")
+size = Vector3(400, 160, 491)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wsu2k"]
+material = ExtResource("3_k12tt")
+size = Vector3(86, 160, 486.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k12tt"]
+material = ExtResource("3_k12tt")
+size = Vector3(185.469, 160, 345.528)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k12tt"]
+albedo_color = Color(0.76862746, 0.43529412, 0.37254903, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h1bgf"]
+material = SubResource("StandardMaterial3D_k12tt")
+size = Vector3(43.265, 188, 365.948)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nyuui"]
 transparency = 4
 diffuse_mode = 3
@@ -65,6 +89,31 @@ size = Vector2(200, 51.165)
 [sub_resource type="BoxShape3D" id="BoxShape3D_w8t8w"]
 size = Vector3(1741, 385, 3687)
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_b3802"]
+size = Vector2(2360, 1640)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h1bgf"]
+transparency = 4
+cull_mode = 2
+diffuse_mode = 3
+albedo_color = Color(1, 0.5411765, 0.9411765, 1)
+albedo_texture = ExtResource("17_h1bgf")
+texture_filter = 2
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_c0ajq"]
+radius = 30.105
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_jbo3e"]
+radius = 13.647461
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fevyy"]
+transparency = 4
+cull_mode = 2
+diffuse_mode = 3
+albedo_color = Color(1, 0.5411765, 0.9411765, 1)
+albedo_texture = ExtResource("17_h1bgf")
+texture_filter = 2
+
 [node name="Main" type="Node3D" unique_id=816862343 node_paths=PackedStringArray("player", "fall_detector")]
 script = ExtResource("1_jkdf5")
 player = NodePath("Player")
@@ -80,6 +129,7 @@ environment = SubResource("Environment_h2yge")
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=845300975]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1977360096]
+visible = false
 mesh = SubResource("PlaneMesh_w8t8w")
 surface_material_override/0 = SubResource("StandardMaterial3D_gp712")
 
@@ -94,6 +144,34 @@ texture = ExtResource("1_8gbba")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1586073401]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -265.5)
 shape = SubResource("BoxShape3D_fdnlq")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D" unique_id=1328707809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -79.6624, -166.0875)
+mesh = SubResource("BoxMesh_w8t8w")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="StaticBody3D" unique_id=61612278]
+transform = Transform3D(0.9815922, 0, -0.1909889, 0, 1, 0, 0.1909889, 0, 0.9815922, 182.07101, -79.6624, -168.14893)
+mesh = SubResource("BoxMesh_wsu2k")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="StaticBody3D" unique_id=956153744]
+transform = Transform3D(0.98162717, 0, 0.190809, 0, 1, 0, -0.190809, 0, 0.98162717, -188.12372, -79.6624, -168.14893)
+mesh = SubResource("BoxMesh_wsu2k")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="StaticBody3D" unique_id=1521655938]
+transform = Transform3D(0.57211643, 0, -0.8201726, 0, 1, 0, 0.8201726, 0, 0.57211643, -87.52299, -79.6624, -377.83356)
+mesh = SubResource("BoxMesh_k12tt")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="StaticBody3D" unique_id=1524598522]
+transform = Transform3D(0.5735765, 0, 0.8191522, 0, 1, 0, -0.8191522, 0, 0.5735765, 87.18635, -79.6624, -377.83356)
+mesh = SubResource("BoxMesh_k12tt")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="StaticBody3D" unique_id=13056470]
+transform = Transform3D(0.5735765, 0, 0.8191522, 0, 1, 0, -0.8191522, 0, 0.5735765, 136.33266, -93.389244, -430.22058)
+mesh = SubResource("BoxMesh_h1bgf")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="StaticBody3D" unique_id=1786153437]
+transform = Transform3D(0.5735765, 0, -0.8191522, 0, 1, 0, 0.8191522, 0, 0.5735765, -136.79634, -93.389244, -430.22058)
+mesh = SubResource("BoxMesh_h1bgf")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1453958079]
 physics_interpolation_mode = 1
@@ -156,10 +234,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 105.47795, 136.70415, -5.3186
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -206.99286, 50.704147, -339.2269)
 
 [node name="LeafPlatform14" parent="." unique_id=1783182738 instance=ExtResource("11_d1ilt")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -35.43022, -1.3612671, -954.2042)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -30.430222, -1.3612671, -954.2042)
 
 [node name="LeafPlatform15" parent="." unique_id=1358458316 instance=ExtResource("11_d1ilt")]
-transform = Transform3D(1, -8.742278e-08, 8.742278e-08, -8.742278e-08, -1, -7.642742e-15, 8.742278e-08, 0, -1, 24.569778, -1.3612671, -954.2042)
+transform = Transform3D(1, -8.742278e-08, 8.742278e-08, -8.742278e-08, -1, -7.642742e-15, 8.742278e-08, 0, -1, 20.569778, -1.3612671, -954.2042)
+
+[node name="LeafPlatform16" parent="." unique_id=1634562842 instance=ExtResource("11_d1ilt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.56978, -77.36127, 392.79578)
+
+[node name="LeafPlatform17" parent="." unique_id=573460420 instance=ExtResource("11_d1ilt")]
+transform = Transform3D(-1, 8.742278e-08, -1.7484555e-07, -8.742278e-08, -1, -7.642742e-15, -1.7484555e-07, 7.642742e-15, 1, -15.430222, -77.36127, 392.79578)
 
 [node name="Leaves" type="Node3D" parent="." unique_id=1988122099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -308)
@@ -229,12 +313,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -8, -625)
 
 [node name="ClockKeyPlatform2" parent="." unique_id=1993173800 instance=ExtResource("13_fdnlq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -8, -701)
+delay = 1.0
 
 [node name="ClockKeyPlatform3" parent="." unique_id=655842278 instance=ExtResource("13_fdnlq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -8, -788)
 
 [node name="ClockKeyPlatform4" parent="." unique_id=607515000 instance=ExtResource("13_fdnlq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -8, -879)
+delay = 1.0
 
 [node name="Gear4" parent="." unique_id=791339475 instance=ExtResource("8_344ge")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 10, -991)
@@ -249,3 +335,85 @@ monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FallDetector" unique_id=901717939]
 shape = SubResource("BoxShape3D_w8t8w")
+
+[node name="ConePlatform" parent="." unique_id=1013731252 instance=ExtResource("15_wsu2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, -3, 126)
+
+[node name="ConePlatform2" parent="." unique_id=1030967108 instance=ExtResource("15_wsu2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -31, 181)
+
+[node name="ConePlatform3" parent="." unique_id=2123876686 instance=ExtResource("15_wsu2k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, -48, 285)
+
+[node name="Gear5" parent="." unique_id=1303931118 instance=ExtResource("8_344ge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -66, 413)
+
+[node name="LeafPlatform18" parent="." unique_id=1172600859 instance=ExtResource("11_d1ilt")]
+transform = Transform3D(-1.0349004, 0, 0.5975001, 0, 1.195, 0, -0.5975001, 0, -1.0349004, 39.028732, 0.6387291, -547.1413)
+
+[node name="LeafPlatform19" parent="." unique_id=302953785 instance=ExtResource("11_d1ilt")]
+transform = Transform3D(1.0349004, 1.04470224e-07, -0.5975001, 9.0473876e-08, -1.1950002, -5.223512e-08, -0.5975001, 0, -1.0349004, -32.971268, 0.6387291, -547.1413)
+
+[node name="LeafPlatform20" parent="." unique_id=544894279 instance=ExtResource("11_d1ilt")]
+transform = Transform3D(0.9659258, 1.571641e-07, -0.2588191, 1.509958e-07, -1, -4.371139e-08, -0.2588191, 3.1413627e-09, -0.9659258, -32.971268, 1.6387291, -567.1413)
+
+[node name="MeshInstance3D" parent="LeafPlatform20" index="0" unique_id=1838899893]
+mesh = SubResource("PlaneMesh_b3802")
+surface_material_override/0 = SubResource("StandardMaterial3D_h1bgf")
+
+[node name="CollisionShape3D" parent="LeafPlatform20" index="1" unique_id=1782397865]
+shape = SubResource("CylinderShape3D_c0ajq")
+
+[node name="CollisionShape3D2" parent="LeafPlatform20" index="2" unique_id=753172985]
+shape = SubResource("CylinderShape3D_jbo3e")
+
+[node name="LeafPlatform21" type="StaticBody3D" parent="." unique_id=1318128480]
+transform = Transform3D(-0.9659258, -7.272016e-08, 0.2588191, -7.5285456e-08, 1, -4.028687e-15, -0.2588191, -1.9485313e-08, -0.9659258, 38.028732, 1.6387291, -567.1413)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeafPlatform21" unique_id=160902793]
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.065, 0, 0, 0)
+mesh = SubResource("PlaneMesh_b3802")
+surface_material_override/0 = SubResource("StandardMaterial3D_fevyy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeafPlatform21" unique_id=942345693]
+transform = Transform3D(0.8670689, 0, -0.49818823, 0, 1, 0, 0.49818823, 0, 0.8670689, -0.86931133, 0, -6.7337713)
+shape = SubResource("CylinderShape3D_c0ajq")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="LeafPlatform21" unique_id=899697138]
+transform = Transform3D(0.8670689, 0, -0.49818823, 0, 1, 0, 0.49818823, 0, 0.8670689, -19.17401, 0, 28.388752)
+shape = SubResource("CylinderShape3D_jbo3e")
+
+[node name="Chain" parent="." unique_id=1017882163 instance=ExtResource("18_b3802")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, -5, 81)
+
+[node name="Chain2" parent="." unique_id=1265451249 instance=ExtResource("18_b3802")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -32, 104)
+
+[node name="Chain4" parent="." unique_id=523589504 instance=ExtResource("18_b3802")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -32, 74)
+
+[node name="Chain5" parent="." unique_id=705039925 instance=ExtResource("18_b3802")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, -49, 239)
+
+[node name="Chain6" parent="." unique_id=2111676403 instance=ExtResource("18_b3802")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, -49, 209)
+
+[node name="Chain7" parent="." unique_id=1317606739 instance=ExtResource("18_b3802")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, -49, 179)
+
+[node name="Chain8" parent="." unique_id=1279882426 instance=ExtResource("18_b3802")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, -49, 149)
+
+[node name="Chain9" parent="." unique_id=1606046513 instance=ExtResource("18_b3802")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, -49, 119)
+
+[node name="Chain10" parent="." unique_id=992611700 instance=ExtResource("18_b3802")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44, -49, 89)
+
+[node name="Chain3" parent="." unique_id=356262027 instance=ExtResource("18_b3802")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -32, 135)
+
+[node name="BellPlatform" parent="." unique_id=1593272060 instance=ExtResource("19_fevyy")]
+transform = Transform3D(0.865, 0, 0, 0, 0.865, 0, 0, 0, 0.865, 3, 2, -555)
+
+[editable path="LeafPlatform20"]
