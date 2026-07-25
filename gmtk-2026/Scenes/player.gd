@@ -14,6 +14,7 @@ const GEAR = preload("uid://1ti5jwnqd6yi")
 @onready var camera: PhantomCamera3D = $CameraPivot/PhantomCamera3D
 @onready var shadow_cast: RayCast3D = $ShadowCast
 @onready var shadow: MeshInstance3D = $Shadow
+@onready var attack_player: AudioStreamPlayer3D = $AttackPlayer
 
 @export var gravity: float = 20.0
 @export var fall_gravity: float = 40.0
@@ -99,6 +100,9 @@ func _on_pickup(item: Item) -> void:
 func _on_coin_pickup(body: Node3D) -> void:
 	if body is CoinGear:
 		coins_collected += 1
+		body.audio_player.play()
+		await body.audio_player.finished
+		
 		body.queue_free()
 		if coins_collected >= 500 and not gear_spawned:
 			gear_spawn_cam.priority = 3

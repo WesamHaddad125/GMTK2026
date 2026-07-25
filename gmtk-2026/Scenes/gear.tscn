@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d4c37rowxn1ol" path="res://Scenes/gear.gd" id="1_7vd1c"]
 [ext_resource type="Texture2D" uid="uid://22cllqk6jmoi" path="res://Assets/Final Art/Gear.PNG" id="1_b1vib"]
 [ext_resource type="Resource" uid="uid://bkfl7k2e3hsdx" path="res://Resources/clock_gear.tres" id="2_1sowc"]
+[ext_resource type="AudioStream" uid="uid://c24dop151di2x" path="res://Assets/Sounds/blue gear collection noise.wav" id="4_fnw63"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qytfc"]
 radius = 2.6200001
@@ -30,3 +31,6 @@ transform = Transform3D(1, 0, 0, 0, 0.8883956, 0.45907873, 0, -0.45907873, 0.888
 alpha_cut = 1
 texture_filter = 2
 texture = ExtResource("1_b1vib")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=866194622]
+stream = ExtResource("4_fnw63")

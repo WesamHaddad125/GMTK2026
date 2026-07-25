@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b28edvjij50ik"]
 
 [ext_resource type="Script" uid="uid://xpg3xd2ndb66" path="res://Scenes/coin_gear.gd" id="1_i07a6"]
+[ext_resource type="AudioStream" uid="uid://dg3mbmil8j2bw" path="res://Assets/Sounds/pickup.mp3" id="3_tiuhj"]
 [ext_resource type="Texture2D" uid="uid://22cllqk6jmoi" path="res://Assets/Final Art/Gear.PNG" id="3_vybhd"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_qytfc"]
@@ -43,3 +44,6 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetector" unique_id=1990451506]
 top_level = true
 shape = SubResource("SphereShape3D_w8t8w")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1943185405]
+stream = ExtResource("3_tiuhj")

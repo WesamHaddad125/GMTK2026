@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://bhvasbg8qudhw" path="res://Assets/Final Art/Idle2.PNG" id="12_ukyrk"]
 [ext_resource type="Texture2D" uid="uid://b3my272iflqqj" path="res://Assets/Final Art/Run2.PNG" id="13_h4iuc"]
 [ext_resource type="Texture2D" uid="uid://d38hv7qctxh4d" path="res://Assets/Final Art/Key.PNG" id="14_7dp3o"]
+[ext_resource type="AudioStream" uid="uid://b2almtgxxd2bt" path="res://Assets/Sounds/key swipe.mp3" id="18_igrcy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w8t8w"]
 radius = 2.243164
@@ -605,3 +606,7 @@ mesh = SubResource("CylinderMesh_nyuui")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72156, 0.3927765, 0)
 target_position = Vector3(0, -300, 0)
 collision_mask = 13
+
+[node name="AttackPlayer" type="AudioStreamPlayer3D" parent="." unique_id=871809761]
+stream = ExtResource("18_igrcy")
+volume_db = 11.707

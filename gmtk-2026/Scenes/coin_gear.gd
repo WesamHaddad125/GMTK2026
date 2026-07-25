@@ -2,6 +2,8 @@ extends RigidBody3D
 class_name CoinGear
 
 @onready var player_detector: Area3D = $PlayerDetector
+@onready var audio_player: AudioStreamPlayer3D = $AudioStreamPlayer3D
+
 
 @export var move_speed = 50
 @export var far_move_speed = 150
