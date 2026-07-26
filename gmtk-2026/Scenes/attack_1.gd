@@ -8,7 +8,7 @@ func enter(previous_state_path: String, data := {}) -> void:
 	player.animation_player.animation_finished.connect(_on_animation_finished)
 	player.animation_player.play("attack_1_new")
 	var move_dir = player.get_move_dir()
-	player.attack_player.play()
+	
 	
 	if move_dir == Vector2.ZERO:
 		player.attack_started_still = true

@@ -4,6 +4,10 @@ func enter(previous_state_path: String, data := {}) -> void:
 	player.current_speed = player.run_speed
 	player.double_jumped = false
 	player.body.play("run")
+	player.walk_player.play()
+	
+func exit() -> void:
+	player.walk_player.stop()
 	
 func physics_update(_delta: float) -> void:
 	if not player.can_move:

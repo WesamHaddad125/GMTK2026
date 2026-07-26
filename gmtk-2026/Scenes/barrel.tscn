@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://p17d0tnnjffe" path="res://Assets/Wooden_Barrel.png" id="1_3w4xy"]
 [ext_resource type="Script" uid="uid://v7hca3hex582" path="res://Scenes/barrel.gd" id="1_m5w3l"]
+[ext_resource type="AudioStream" uid="uid://ew06t3un00um" path="res://Assets/Sounds/barrel hit.mp3" id="3_rp70x"]
+[ext_resource type="AudioStream" uid="uid://d0j8iulpfaeo0" path="res://Assets/Sounds/barrel break.mp3" id="4_1tdys"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nyuui"]
 radius = 5.0
@@ -61,3 +63,11 @@ shape = SubResource("CapsuleShape3D_nyuui")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1908724774]
 libraries/ = SubResource("AnimationLibrary_1tdys")
+
+[node name="HitAudio" type="AudioStreamPlayer3D" parent="." unique_id=913700877]
+stream = ExtResource("3_rp70x")
+volume_db = 5.0
+
+[node name="BreakAudio" type="AudioStreamPlayer3D" parent="." unique_id=985789138]
+stream = ExtResource("4_1tdys")
+volume_db = 5.0

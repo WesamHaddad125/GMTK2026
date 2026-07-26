@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://kh6wgx6p2n31"]
+
+[ext_resource type="Texture2D" uid="uid://g6f4w5xhr8sh" path="res://Assets/Final Art/PineconePlatform.PNG" id="1_dstho"]
+[ext_resource type="Script" uid="uid://dgkcckol4if8o" path="res://Scenes/moving_cone_platform.gd" id="1_v26px"]
+[ext_resource type="PackedScene" uid="uid://cni68ukweo4h3" path="res://Scenes/chain.tscn" id="2_7af65"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w8t8w"]
+size = Vector2(2360, 1640)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6b1hv"]
+transparency = 4
+cull_mode = 2
+diffuse_mode = 3
+albedo_texture = ExtResource("1_dstho")
+texture_filter = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yon5a"]
+size = Vector3(27.870625, 2, 58.173584)
+
+[node name="MovingConePlatform" type="AnimatableBody3D" unique_id=1638129896]
+sync_to_physics = false
+script = ExtResource("1_v26px")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1838899893]
+transform = Transform3D(0.065, 0, 0, 0, 0.065, 0, 0, 0, 0.065, 0, 0, 0)
+mesh = SubResource("PlaneMesh_w8t8w")
+surface_material_override/0 = SubResource("StandardMaterial3D_6b1hv")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=753172985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8303127, 0, -5.2957764)
+shape = SubResource("BoxShape3D_yon5a")
+
+[node name="Chain" parent="." unique_id=1017882163 instance=ExtResource("2_7af65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2687263, -3.8146973e-06, -44.284046)
+
+[node name="Chain2" parent="." unique_id=556653534 instance=ExtResource("2_7af65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2687263, -3.8146973e-06, -73.28404)
+
+[node name="Chain3" parent="." unique_id=410715689 instance=ExtResource("2_7af65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2687263, -3.8146973e-06, -102.28404)
+
+[node name="Chain4" parent="." unique_id=973700920 instance=ExtResource("2_7af65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2687263, -3.8146973e-06, -130.28404)
+
+[node name="Chain5" parent="." unique_id=267588595 instance=ExtResource("2_7af65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2687263, -3.8146973e-06, -159.28404)
+
+[node name="Chain6" parent="." unique_id=605181957 instance=ExtResource("2_7af65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2687263, -3.8146973e-06, -187.28404)
+
+[node name="Chain7" parent="." unique_id=474480987 instance=ExtResource("2_7af65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2687263, -3.8146973e-06, -215.28404)
+
+[node name="Chain8" parent="." unique_id=57686564 instance=ExtResource("2_7af65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2687263, -3.8146973e-06, -244.28404)
+
+[node name="Chain9" parent="." unique_id=1885354973 instance=ExtResource("2_7af65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2687263, -3.8146973e-06, -267.28406)
+
+[node name="Chain10" parent="." unique_id=1848203529 instance=ExtResource("2_7af65")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2687263, -3.8146973e-06, -293.28406)

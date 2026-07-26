@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://b3my272iflqqj" path="res://Assets/Final Art/Run2.PNG" id="13_h4iuc"]
 [ext_resource type="Texture2D" uid="uid://d38hv7qctxh4d" path="res://Assets/Final Art/Key.PNG" id="14_7dp3o"]
 [ext_resource type="AudioStream" uid="uid://b2almtgxxd2bt" path="res://Assets/Sounds/key swipe.mp3" id="18_igrcy"]
+[ext_resource type="AudioStream" uid="uid://0dfvjfw40ree" path="res://Assets/Sounds/sword-swoosh.wav" id="19_fs7ks"]
+[ext_resource type="AudioStream" uid="uid://cs5q8cbpyyge7" path="res://Assets/Sounds/footseps 2.wav" id="20_l6n3p"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w8t8w"]
 radius = 2.243164
@@ -50,7 +52,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run",
-"speed": 8.0
+"speed": 5.0
 }]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_w8t8w"]
@@ -142,6 +144,17 @@ tracks/6/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/7/type = "audio"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AttackPlayer")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"clips": [],
+"times": PackedFloat32Array()
+}
+tracks/7/use_blend = true
 
 [sub_resource type="Animation" id="Animation_fd4e3"]
 resource_name = "attack_1"
@@ -198,6 +211,33 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(-0.5235988, 0, 0), Vector3(0.12977348, -0.5087186, 1.7988116), Vector3(1.1443349e-08, -0.26179937, -1.5707964), Vector3(-0.12977345, -0.22801524, -2.079515), Vector3(-0.7766715, 0.13264503, -3.296927)]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AttackPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("18_igrcy")
+}],
+"times": PackedFloat32Array(0.56666666)
+}
+tracks/2/use_blend = true
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body/HandPivot/Hand/Weapon/Hitbox/CollisionShape3D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_fs7ks"]
 resource_name = "attack_1_reset"
@@ -225,6 +265,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(-1.0160344e-08, 1.107589, -0.68211347), Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Body/HandPivot/Hand/Weapon/Hitbox/CollisionShape3D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.43333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, true]
 }
 
 [sub_resource type="Animation" id="Animation_wpjfl"]
@@ -353,11 +405,26 @@ tracks/4/path = NodePath("Body/HandPivot/Hand/Weapon/Hitbox/CollisionShape3D:dis
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.5001652, 1.0420109, 1.1976995),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.5001652, 1.0420109),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [true, false, true, false]
+"values": [true, false, true]
 }
+tracks/5/type = "audio"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("AttackPlayer")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("18_igrcy")
+}],
+"times": PackedFloat32Array(0.6666667)
+}
+tracks/5/use_blend = true
 
 [sub_resource type="Animation" id="Animation_igrcy"]
 resource_name = "attack_3"
@@ -409,6 +476,33 @@ tracks/3/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(0.70000005, 0.7, 0.7000001), Vector3(1.2, 1.2, 1.2)]
+}
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AttackPlayer3")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 0.75288785,
+"start_offset": 0.5959252,
+"stream": ExtResource("19_fs7ks")
+}],
+"times": PackedFloat32Array(0.011578843)
+}
+tracks/4/use_blend = true
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Body/HandPivot/Hand/Weapon/Hitbox/CollisionShape3D:disabled")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
 }
 
 [sub_resource type="Animation" id="Animation_l6n3p"]
@@ -472,7 +566,7 @@ tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.4),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [true, false]
+"values": [true, true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fd4e3"]
@@ -556,8 +650,7 @@ alpha_cut = 1
 texture_filter = 2
 render_priority = 3
 sprite_frames = SubResource("SpriteFrames_qytfc")
-animation = &"idle"
-frame_progress = 0.954118
+animation = &"run"
 
 [node name="HandPivot" type="Node3D" parent="Body" unique_id=1113345036]
 
@@ -608,5 +701,10 @@ target_position = Vector3(0, -300, 0)
 collision_mask = 13
 
 [node name="AttackPlayer" type="AudioStreamPlayer3D" parent="." unique_id=871809761]
-stream = ExtResource("18_igrcy")
 volume_db = 11.707
+
+[node name="AttackPlayer3" type="AudioStreamPlayer3D" parent="." unique_id=779691691]
+volume_db = -6.0
+
+[node name="WalkPlayer" type="AudioStreamPlayer3D" parent="." unique_id=325704209]
+stream = ExtResource("20_l6n3p")

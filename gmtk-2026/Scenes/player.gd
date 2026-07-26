@@ -15,6 +15,8 @@ const GEAR = preload("uid://1ti5jwnqd6yi")
 @onready var shadow_cast: RayCast3D = $ShadowCast
 @onready var shadow: MeshInstance3D = $Shadow
 @onready var attack_player: AudioStreamPlayer3D = $AttackPlayer
+@onready var walk_player: AudioStreamPlayer3D = $WalkPlayer
+
 
 @export var gravity: float = 20.0
 @export var fall_gravity: float = 40.0
