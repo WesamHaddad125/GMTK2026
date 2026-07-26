@@ -19,7 +19,9 @@
 [ext_resource type="PackedScene" uid="uid://dk1dxqfgbyvr2" path="res://Scenes/gear_sprite.tscn" id="20_hibaj"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="21_ee4r6"]
 [ext_resource type="FontFile" uid="uid://nsydqbn8kefv" path="res://Assets/Final Art/Super Pencil.ttf" id="21_pdsj5"]
+[ext_resource type="PackedScene" uid="uid://bkjlx8s67ws4r" path="res://rock_mesh.tscn" id="22_ee4r6"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="22_gt3je"]
+[ext_resource type="Texture2D" uid="uid://tmlp182rrlur" path="res://Assets/Final Art/rock.PNG" id="23_3pmx8"]
 [ext_resource type="PackedScene" uid="uid://kh6wgx6p2n31" path="res://Scenes/moving_cone_platform.tscn" id="23_gt3je"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ig7tw"]
@@ -131,6 +133,28 @@ font_size = 21
 script = ExtResource("22_gt3je")
 transition = 4
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u50mg"]
+transparency = 4
+diffuse_mode = 3
+albedo_texture = ExtResource("23_3pmx8")
+texture_filter = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cbgmd"]
+material = SubResource("StandardMaterial3D_u50mg")
+size = Vector2(82, 118)
+center_offset = Vector3(25.615, 0, 0)
+orientation = 2
+
+[sub_resource type="MultiMesh" id="MultiMesh_1w6v2"]
+transform_format = 1
+instance_count = 15
+mesh = SubResource("PlaneMesh_cbgmd")
+buffer = PackedFloat32Array(0.6871091, 0, 0.72793025, -191.62265, 0, 1.0010006, 0, -17.818636, -0.72793025, 0, 0.6871091, -141.93314, -0.8711132, 0, -0.49311584, -193.80234, 0, 1.0010005, 0, -17.818636, 0.49311584, 0, -0.8711132, -224.35843, 0.8926263, 0, 0.453012, -179.64052, 0, 1.0010003, 0, -17.818636, -0.453012, 0, 0.8926263, -133.36746, -0.74587196, 0, 0.66759, -189.68143, 0, 1.0010002, 0, -17.818636, -0.66759, 0, -0.74587196, -219.33945, 0.5224087, 0, -0.8538678, -189.73631, 0, 1.001, 0, -17.818636, 0.8538678, 0, 0.5224087, -87.40799, 0.87346596, 0, 0.488936, -232.32819, 0, 1.0010006, 0, -17.818636, -0.488936, 0, 0.87346596, -251.44247, 0.9863705, 0, -0.17051226, -208.90689, 0, 1.001, 0, -17.818636, 0.17051226, 0, 0.9863705, -126.748276, -0.18613811, 0, 0.98354137, -169.82977, 0, 1.001, 0, -17.818636, -0.98354137, 0, -0.18613811, -98.507614, -0.9986714, 0, -0.0682423, -176.36844, 0, 1.0010004, 0, -17.818638, 0.0682423, 0, -0.9986714, -153.71562, -0.704517, 0, 0.71109563, -175.98154, 0, 1.001, 0, -17.818636, -0.71109563, 0, -0.704517, -94.44568, -0.59637254, 0, -0.8039533, -210.74709, 0, 1.001, 0, -17.818636, 0.8039533, 0, -0.59637254, -112.58689, 0.14200343, 0, -0.99087656, -219.22232, 0, 1.0010006, 0, -17.818636, 0.99087656, 0, 0.14200343, -239.41145, -0.1043787, 0, 0.9955432, -156.2549, 0, 1.001, 0, -17.818638, -0.9955432, 0, -0.1043787, -70.13784, 0.8330184, 0, -0.55505073, -201.74022, 0, 1.001, 0, -17.818636, 0.55505073, 0, 0.8330184, -87.19201, 0.016685152, 0, 1.000861, -188.68459, 0, 1.0010002, 0, -17.818636, -1.000861, 0, 0.016685152, -157.87791)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gt3je"]
+font = ExtResource("21_pdsj5")
+font_size = 25
+
 [node name="Main" type="Node3D" unique_id=816862343 node_paths=PackedStringArray("player", "fall_detector")]
 script = ExtResource("1_jkdf5")
 player = NodePath("Player")
@@ -156,11 +180,11 @@ metadata/_custom_type_script = "uid://csjccrhj5wnx7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -265.5)
 shape = SubResource("BoxShape3D_fdnlq")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="StaticBody3D" unique_id=1328707809]
+[node name="CubeMesh" type="MeshInstance3D" parent="StaticBody3D" unique_id=1328707809]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -79.6624, -166.0875)
 mesh = SubResource("BoxMesh_w8t8w")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="StaticBody3D" unique_id=61612278]
+[node name="SideRight" type="MeshInstance3D" parent="StaticBody3D" unique_id=61612278]
 transform = Transform3D(0.9815922, 0, -0.1909889, 0, 1, 0, 0.1909889, 0, 0.9815922, 182.07101, -79.6624, -168.14893)
 mesh = SubResource("BoxMesh_wsu2k")
 
@@ -560,6 +584,76 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, -48, 204.62457)
 move_distance = 250.0
 speed = 3.0
 delay = 3.0
+
+[node name="RockMesh" parent="." unique_id=1766981662 instance=ExtResource("22_ee4r6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 273, 1358)
+
+[node name="MultiRock" type="MultiMeshInstance3D" parent="." unique_id=1122601750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 40, 22)
+multimesh = SubResource("MultiMesh_1w6v2")
+
+[node name="Pause" type="CanvasLayer" parent="." unique_id=1100790413]
+process_mode = 2
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="Pause" unique_id=1775262779]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.27450982)
+
+[node name="CenterContainer" type="CenterContainer" parent="Pause" unique_id=999117958]
+custom_minimum_size = Vector2(128, 128)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="Pause/CenterContainer" unique_id=294692507]
+custom_minimum_size = Vector2(256, 128)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("21_pdsj5")
+theme_override_font_sizes/font_size = 54
+text = "RESUME"
+
+[node name="Tutorial" type="CenterContainer" parent="Pause" unique_id=400331702]
+custom_minimum_size = Vector2(384, 384)
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pause/Tutorial" unique_id=1267504534]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Pause/Tutorial/VBoxContainer" unique_id=2025942141]
+layout_mode = 2
+text = "Move: WASD
+
+Jump: Space
+
+Combo Attack: Left-Click
+
+Rotate Camera: Right-Click
+
+Drop off gears at clock
+"
+label_settings = SubResource("LabelSettings_gt3je")
+
+[connection signal="pressed" from="Pause/CenterContainer/Button" to="." method="_on_button_pressed"]
 
 [editable path="LeafPlatform20"]
 [editable path="CanvasLayer/CoinGearsCollected/HBoxContainer/SubViewportContainer/SubViewport/Gear"]

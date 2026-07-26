@@ -8,6 +8,7 @@ extends Node3D
 @onready var total_money: Label = $CanvasLayer/CoinGearsCollected/HBoxContainer/TotalMoney
 @onready var start_end_game_cam: PhantomCamera3D = $StartEndGameCam
 @onready var gear_spawn: Marker3D = $GearSpawn
+@onready var pause: CanvasLayer = $Pause
 
 func _ready() -> void:
 	player.can_move = false
@@ -20,8 +21,14 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 func _input(event):
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ui_cancel") and get_tree().paused:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		pause.hide()
+		get_tree().paused = false
+	elif event.is_action_pressed("ui_cancel") and not get_tree().paused:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		pause.show()
+		get_tree().paused = true
 	
 func _player_fell(body: Node3D) -> void:
 	if body is Player:
@@ -33,3 +40,7 @@ func _process(delta: float) -> void:
 	total_money.text = str(player.coins_collected) + " / 500"
 	
 	
+func _on_button_pressed() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	pause.hide()
+	get_tree().paused = false

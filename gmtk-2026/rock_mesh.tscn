@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bkjlx8s67ws4r"]
+
+[ext_resource type="Texture2D" uid="uid://tmlp182rrlur" path="res://Assets/Final Art/rock.PNG" id="1_jb0bt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nyuui"]
+transparency = 4
+diffuse_mode = 3
+albedo_texture = ExtResource("1_jb0bt")
+texture_filter = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_m6jxq"]
+material = SubResource("StandardMaterial3D_nyuui")
+size = Vector2(82, 118)
+center_offset = Vector3(25.615, 0, 0)
+orientation = 2
+
+[node name="RockMesh" type="MeshInstance3D" unique_id=1696992335]
+mesh = SubResource("PlaneMesh_m6jxq")
