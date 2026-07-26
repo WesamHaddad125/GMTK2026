@@ -6,6 +6,9 @@ func enter(previous_state_path: String, data := {}) -> void:
 	player.body.play("run")
 	player.walk_player.play()
 	
+	if previous_state_path == FALLING:
+		player.body.scale = Vector3(1.3, 1, 0.8)
+	
 func exit() -> void:
 	player.walk_player.stop()
 	

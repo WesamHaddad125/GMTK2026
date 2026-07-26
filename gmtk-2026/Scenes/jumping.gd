@@ -2,6 +2,7 @@ extends PlayerState
 
 func enter(previous_state_path: String, data := {}) -> void:
 	player.velocity.y = player.jump_force
+	player.body.scale = Vector3(0.8, 1, 1.6)
 	
 func physics_update(_delta: float) -> void:
 	if not player.can_move:

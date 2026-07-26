@@ -477,28 +477,13 @@ tracks/3/keys = {
 "update": 0,
 "values": [Vector3(0.70000005, 0.7, 0.7000001), Vector3(1.2, 1.2, 1.2)]
 }
-tracks/4/type = "audio"
+tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("AttackPlayer3")
+tracks/4/path = NodePath("Body/HandPivot/Hand/Weapon/Hitbox/CollisionShape3D:disabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"clips": [{
-"end_offset": 0.75288785,
-"start_offset": 0.5959252,
-"stream": ExtResource("19_fs7ks")
-}],
-"times": PackedFloat32Array(0.011578843)
-}
-tracks/4/use_blend = true
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("Body/HandPivot/Hand/Weapon/Hitbox/CollisionShape3D:disabled")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -703,8 +688,9 @@ collision_mask = 13
 [node name="AttackPlayer" type="AudioStreamPlayer3D" parent="." unique_id=871809761]
 volume_db = 11.707
 
-[node name="AttackPlayer3" type="AudioStreamPlayer3D" parent="." unique_id=779691691]
-volume_db = -6.0
+[node name="Attack3Player" type="AudioStreamPlayer3D" parent="." unique_id=779691691]
+stream = ExtResource("19_fs7ks")
+volume_db = -3.927
 
 [node name="WalkPlayer" type="AudioStreamPlayer3D" parent="." unique_id=325704209]
 stream = ExtResource("20_l6n3p")

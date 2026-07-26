@@ -207,7 +207,7 @@ start_end_game = NodePath("../StartEndGameCam")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=644848901]
 stream = ExtResource("6_21xkr")
-volume_db = -26.03
+volume_db = -23.03
 autoplay = true
 
 [node name="Forest" type="MultiMeshInstance3D" parent="." unique_id=1015243457]

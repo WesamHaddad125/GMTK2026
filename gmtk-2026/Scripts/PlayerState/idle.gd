@@ -5,6 +5,9 @@ func enter(previous_state_path: String, data := {}) -> void:
 	player.double_jumped = false
 	player.body.play("idle")
 	
+	if previous_state_path == FALLING:
+		player.body.scale = Vector3(1.3, 1, 0.8)
+	
 func physics_update(_delta: float) -> void:
 	if not player.can_move:
 		return

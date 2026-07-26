@@ -16,6 +16,7 @@ const GEAR = preload("uid://1ti5jwnqd6yi")
 @onready var shadow: MeshInstance3D = $Shadow
 @onready var attack_player: AudioStreamPlayer3D = $AttackPlayer
 @onready var walk_player: AudioStreamPlayer3D = $WalkPlayer
+@onready var attack_3_player: AudioStreamPlayer3D = $Attack3Player
 
 
 @export var gravity: float = 20.0
@@ -78,6 +79,9 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	cast_shadow(delta)
 	
+	body.scale.x = move_toward(body.scale.x, 1, delta * 2)
+	body.scale.z = move_toward(body.scale.z, 1, delta * 0.7)
+	
 	var move_dir: Vector2 = get_move_dir()
 	
 	if move_dir != Vector2.ZERO:
@@ -95,6 +99,7 @@ func _physics_process(delta: float) -> void:
 		tween.tween_property(body, "rotation:y", deg_to_rad(0), rotation_speed)
 
 func _on_pickup(item: Item) -> void:
+	walk_player.stop()
 	match (item.type):
 		Global.ItemType.ClockGear:
 			gears_collected += 1
