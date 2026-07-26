@@ -153,7 +153,7 @@ buffer = PackedFloat32Array(0.6871091, 0, 0.72793025, -191.62265, 0, 1.0010006, 
 
 [sub_resource type="LabelSettings" id="LabelSettings_gt3je"]
 font = ExtResource("21_pdsj5")
-font_size = 25
+font_size = 32
 
 [node name="Main" type="Node3D" unique_id=816862343 node_paths=PackedStringArray("player", "fall_detector")]
 script = ExtResource("1_jkdf5")
@@ -630,9 +630,9 @@ custom_minimum_size = Vector2(384, 384)
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -20.0
-offset_right = 40.0
-offset_bottom = 20.0
+offset_top = -192.0
+offset_right = 458.0
+offset_bottom = 192.0
 grow_vertical = 2
 size_flags_horizontal = 4
 

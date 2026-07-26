@@ -21,11 +21,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 func _input(event):
-	if event.is_action_pressed("ui_cancel") and get_tree().paused:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		pause.hide()
-		get_tree().paused = false
-	elif event.is_action_pressed("ui_cancel") and not get_tree().paused:
+	if event.is_action_pressed("ui_cancel") and not get_tree().paused:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		pause.show()
 		get_tree().paused = true
